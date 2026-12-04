@@ -214,6 +214,90 @@ def apply_preventive_cycle_plan(cfg):
     }
 
 
+
+def apply_preventive_cycle_catchup(cfg):
+    line = str(cfg.get("line", "")).strip()
+    if line not in MAX_VALVES:
+        raise ValueError("linha inválida")
+    completed = int(cfg.get("completedThrough", 0))
+    if not (1 <= completed <= MAX_VALVES[line]):
+        raise ValueError("completedThrough inválido")
+    next_valve = int(cfg.get("nextValve", 1 if completed >= MAX_VALVES[line] else completed + 1))
+    expected_next = 1 if completed >= MAX_VALVES[line] else completed + 1
+    if next_valve != expected_next:
+        raise ValueError("nextValve deve continuar sequencialmente após completedThrough")
+    request_id = str(cfg.get("requestId", "")).strip()
+    requested_at = str(cfg.get("requestedAt", ""))
+    note = str(cfg.get("note", "")).strip() or f"Sequência preventiva confirmada em campo até V{completed}; próxima V{next_valve}."
+    timestamp = now_iso()
+
+    cycle_path = f"maintenance_cycle_state/{line}"
+    cycle_r = get_doc(cycle_path)
+    cycle_doc = cycle_r.json() if cycle_r.status_code == 200 else None
+    if cycle_r.status_code not in (200, 404):
+        cycle_r.raise_for_status()
+
+    cycle_fields = {
+        "line": sv(line),
+        "lastCompletedValve": iv(completed),
+        "completedThrough": iv(completed),
+        "completedCount": iv(completed),
+        "baselineCompletedCount": iv(completed),
+        "sapCompletedValves": preserve(cycle_doc, "sapCompletedValves", ints([])),
+        "nextValve": iv(next_valve),
+        "cycleMax": iv(MAX_VALVES[line]),
+        "source": sv("chatgpt_field_confirmation"),
+        "baselineOnly": bv(True),
+        "note": sv(note),
+        "createdAt": preserve(cycle_doc, "createdAt", sv(timestamp)),
+        "updatedAt": sv(timestamp),
+        "lastRequestId": sv(request_id),
+    }
+    patch_doc(cycle_path, cycle_fields).raise_for_status()
+
+    closed_plans = []
+    plans_r = requests.get(f"{ROOT}/maintenance_plans?pageSize=100&key={FIREBASE_KEY}", timeout=30)
+    plans_r.raise_for_status()
+    for doc in plans_r.json().get("documents", []):
+        p = decode_fields(doc)
+        if str(p.get("line", "")) != line:
+            continue
+        valves = [int(v) for v in (p.get("valves") or [])]
+        if not valves or max(valves) > completed:
+            continue
+        path = "/".join(doc["name"].split("/documents/")[-1].split("/"))
+        fields = doc.get("fields", {}).copy()
+        fields["completedValves"] = ints(valves)
+        fields["status"] = sv("concluido")
+        fields["updatedAt"] = sv(timestamp)
+        fields["lastRequestId"] = sv(request_id)
+        patch_doc(path, fields).raise_for_status()
+        check = get_doc(path)
+        check.raise_for_status()
+        pc = decode_fields(check.json())
+        if pc.get("status") != "concluido" or [int(v) for v in (pc.get("completedValves") or [])] != valves:
+            raise RuntimeError(f"releitura não confirmou fechamento do plano {path}")
+        closed_plans.append(path)
+
+    check = get_doc(cycle_path)
+    check.raise_for_status()
+    out = decode_fields(check.json())
+    if int(out.get("completedThrough") or 0) != completed or int(out.get("nextValve") or 0) != next_valve or out.get("lastRequestId") != request_id:
+        raise RuntimeError("releitura não confirmou atualização do ciclo preventivo")
+
+    return {
+        "status": "verified",
+        "requestId": request_id,
+        "requestedAt": requested_at,
+        "operation": "preventive_cycle_catchup",
+        "line": line,
+        "completedThrough": completed,
+        "nextValve": next_valve,
+        "closedPlans": closed_plans,
+        "verifiedAt": now_iso(),
+        "message": "Marco preventivo atualizado e planos antigos aplicáveis fechados após releitura do Firebase."
+    }
+
 def validate_sap_order(cfg):
     order = str(cfg.get("sapOrderNumber", "")).strip()
     line = str(cfg.get("line", "")).strip()
@@ -494,6 +578,8 @@ def main():
         operation = cfg.get("operation")
         if operation == "preventive_cycle_plan":
             result = apply_preventive_cycle_plan(cfg)
+        elif operation == "preventive_cycle_catchup":
+            result = apply_preventive_cycle_catchup(cfg)
         elif operation == "sap_order_upsert":
             result = apply_sap_order_upsert(cfg)
         else:
