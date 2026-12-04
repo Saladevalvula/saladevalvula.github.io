@@ -1,25 +1,14 @@
 {
   "status": "verified",
-  "requestId": "pcm-513-20260917-v57-v63",
-  "requestedAt": "2026-09-17T13:18:24-03:00",
-  "operation": "preventive_cycle_plan",
-  "line": "513",
-  "completedThrough": 56,
-  "completedCount": 56,
-  "nextValve": 57,
-  "plannedValves": [
-    57,
-    58,
-    59,
-    60,
-    61,
-    62,
-    63
+  "requestId": "pcm-512-catchup-v75-20261204",
+  "requestedAt": "2026-12-04T15:32:00-03:00",
+  "operation": "preventive_cycle_catchup",
+  "line": "512",
+  "completedThrough": 75,
+  "nextValve": 76,
+  "closedPlans": [
+    "maintenance_plans/2026-08-512"
   ],
-  "plannedDate": "A definir",
-  "month": "2026-09",
-  "planId": "2026-09-513",
-  "linkedSapOrderIds": [],
-  "verifiedAt": "2026-09-17T16:18:49.751753+00:00",
-  "message": "Ciclo preventivo, programação e vínculos SAP relidos e verificados no Firebase."
+  "verifiedAt": "2026-12-04T18:47:26.318091+00:00",
+  "message": "Marco preventivo atualizado e planos antigos aplicáveis fechados após releitura do Firebase."
 }
