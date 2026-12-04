@@ -1,6 +1,58 @@
 {
-  "enabled": false,
-  "requestId": "",
-  "requestedAt": "2026-12-04T15:49:00-03:00",
-  "operation": ""
+  "enabled": true,
+  "requestId": "pcm-512-history-oct-nov-20261204",
+  "requestedAt": "2026-12-04T15:53:00-03:00",
+  "operation": "preventive_history_months",
+  "line": "512",
+  "completedThrough": 75,
+  "nextValve": 76,
+  "cycleNote": "Preventiva confirmada até V75. V49–V62 realizadas em outubro/2026; V63–V75 realizadas em novembro/2026. Próxima V76.",
+  "months": [
+    {
+      "month": "2026-10",
+      "valves": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62
+      ],
+      "completionBlocks": [
+        "V49–V55",
+        "V56–V62"
+      ],
+      "note": "Dois blocos preventivos confirmados em campo no mês: V49–V55 e V56–V62. Dia exato não informado."
+    },
+    {
+      "month": "2026-11",
+      "valves": [
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "completionBlocks": [
+        "V63–V75"
+      ],
+      "note": "Bloco preventivo confirmado em campo no mês: V63–V75. Dia exato não informado."
+    }
+  ]
 }
