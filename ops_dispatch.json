@@ -1,11 +1,10 @@
 {
-  "enabled": false,
-  "requestId": "pcm-513-20260917-v57-v63",
-  "requestedAt": "2026-09-17T13:18:24-03:00",
-  "operation": "preventive_cycle_plan",
-  "line": "513",
-  "completedThrough": 56,
-  "plannedValves": [57, 58, 59, 60, 61, 62, 63],
-  "plannedDate": "A definir",
-  "month": "2026-09"
+  "enabled": true,
+  "requestId": "pcm-512-catchup-v75-20261204",
+  "requestedAt": "2026-12-04T15:32:00-03:00",
+  "operation": "preventive_cycle_catchup",
+  "line": "512",
+  "completedThrough": 75,
+  "nextValve": 76,
+  "note": "Sequência preventiva confirmada em campo até V75 em 04/12/2026; próxima válvula V76. Atualização de marco sem inventar datas para intervenções passadas."
 }
