@@ -1,9 +1,47 @@
 {
   "status": "verified",
-  "line": "513",
-  "requestedAt": "2026-09-17T13:16:36-03:00",
-  "verifiedAt": "2026-09-17T16:17:04.430283+00:00",
-  "cycle": null,
-  "plans": [],
+  "line": "512",
+  "requestedAt": "2026-12-04T15:28:30-03:00",
+  "verifiedAt": "2026-12-04T18:29:41.001280+00:00",
+  "cycle": {
+    "cycleMax": 175,
+    "source": "chatgpt_dispatch",
+    "completedThrough": 41,
+    "nextValve": 42,
+    "lastCompletedValve": 41,
+    "updatedAt": "2026-08-22T21:10:05.075345+00:00",
+    "line": "512",
+    "lastRequestId": "pcm-512-20260824-v42-v48",
+    "note": "Sequência preventiva confirmada até V41; não cria intervenções históricas sem data/detalhes.",
+    "baselineOnly": true
+  },
+  "plans": [
+    {
+      "plannedDate": "2026-08-24",
+      "endValve": 48,
+      "line": "512",
+      "valves": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "previousCompletedThrough": 41,
+      "createdAt": "2026-08-22T21:10:05.075345+00:00",
+      "targetCount": 7,
+      "lastRequestId": "pcm-512-20260824-v42-v48",
+      "status": "planejado",
+      "updatedAt": "2026-08-22T21:10:05.075345+00:00",
+      "month": "2026-08",
+      "completedValves": [],
+      "source": "chatgpt_dispatch",
+      "startValve": 42,
+      "linkedSapOrderIds": [],
+      "id": "2026-08-512"
+    }
+  ],
   "message": "Estado preventivo relido do Firebase."
 }
