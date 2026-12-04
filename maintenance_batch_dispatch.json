@@ -1,27 +1,5 @@
 {
-  "enabled": true,
-  "requestedAt": "2026-12-04T15:32:05-03:00",
-  "pageIds": [
-    "42cc5fcf-62b4-8158-bcdc-e947f713fd20",
-    "42cc5fcf-62b4-81fd-8036-d2bca639d107",
-    "42cc5fcf-62b4-8104-9c2a-d2d7ddacf5e7",
-    "42cc5fcf-62b4-81b9-8565-c7d6e5af6b23",
-    "42cc5fcf-62b4-81be-a4ef-c7d4afa160f0",
-    "42cc5fcf-62b4-818c-9cfb-c55c25225e46",
-    "42cc5fcf-62b4-8148-9a68-ecf08bb9db5e",
-    "42cc5fcf-62b4-81ec-b792-f0e614d1c3d0",
-    "42cc5fcf-62b4-81db-b9d7-e5ba9a7436b8",
-    "42cc5fcf-62b4-818c-806e-c96e405e29c6",
-    "42cc5fcf-62b4-8137-a141-e59fad119415",
-    "42cc5fcf-62b4-818a-8003-fd12bbdf8294",
-    "42cc5fcf-62b4-81a7-894b-fd51fe24c3ad",
-    "42cc5fcf-62b4-81b8-af2e-e67b6d71d921",
-    "42cc5fcf-62b4-812a-bb24-e387c4652fad",
-    "42cc5fcf-62b4-8135-964e-ff53ad2162f3",
-    "42cc5fcf-62b4-81c7-9437-e8ede727c3cd",
-    "42cc5fcf-62b4-8150-923d-c8978f811ba6",
-    "42cc5fcf-62b4-81e4-b54b-ed87ca74478a",
-    "42cc5fcf-62b4-816a-959d-c3e2ea1f82e4",
-    "42cc5fcf-62b4-81d4-8634-d235f0de37f9"
-  ]
+  "enabled": false,
+  "requestedAt": "2026-12-04T15:49:05-03:00",
+  "pageIds": []
 }
