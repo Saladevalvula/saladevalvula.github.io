@@ -298,6 +298,101 @@ def apply_preventive_cycle_catchup(cfg):
         "message": "Marco preventivo atualizado e planos antigos aplicáveis fechados após releitura do Firebase."
     }
 
+
+def apply_preventive_history_months(cfg):
+    line = str(cfg.get("line", "")).strip()
+    if line not in MAX_VALVES:
+        raise ValueError("linha inválida")
+    months = cfg.get("months", [])
+    if not isinstance(months, list) or not months:
+        raise ValueError("months deve ser uma lista não vazia")
+    request_id = str(cfg.get("requestId", "")).strip()
+    requested_at = str(cfg.get("requestedAt", ""))
+    timestamp = now_iso()
+    written = []
+
+    for entry in months:
+        month = str(entry.get("month", "")).strip()
+        valves = normalize_valves(entry.get("valves", []), line)
+        blocks = [str(x).strip() for x in entry.get("completionBlocks", []) if str(x).strip()]
+        if len(month) != 7 or month[4] != "-":
+            raise ValueError(f"mês inválido: {month}")
+        if not valves:
+            raise ValueError(f"válvulas ausentes em {month}")
+        expected = list(range(min(valves), max(valves) + 1))
+        if valves != expected:
+            raise ValueError(f"válvulas de {month} devem ser sequenciais")
+
+        plan_id = f"{month}-{line}"
+        plan_path = f"maintenance_plans/{plan_id}"
+        r = get_doc(plan_path)
+        existing_doc = r.json() if r.status_code == 200 else None
+        if r.status_code not in (200, 404):
+            r.raise_for_status()
+        p = decode_fields(existing_doc) if existing_doc else {}
+        existing_valves = [int(v) for v in (p.get("valves") or [])]
+        if existing_valves and existing_valves != valves:
+            raise RuntimeError(f"plano conflitante em {plan_id}: {existing_valves}")
+
+        fields = {
+            "month": sv(month),
+            "line": sv(line),
+            "targetCount": iv(len(valves)),
+            "startValve": iv(valves[0]),
+            "endValve": iv(valves[-1]),
+            "valves": ints(valves),
+            "completedValves": ints(valves),
+            "linkedSapOrderIds": preserve(existing_doc, "linkedSapOrderIds", strings([])),
+            "status": sv("concluido"),
+            "plannedDate": preserve(existing_doc, "plannedDate", sv("")),
+            "previousCompletedThrough": preserve(existing_doc, "previousCompletedThrough", iv(valves[0] - 1)),
+            "source": sv("chatgpt_field_history"),
+            "completionBlocks": strings(blocks),
+            "note": sv(str(entry.get("note", "")).strip()),
+            "createdAt": preserve(existing_doc, "createdAt", sv(timestamp)),
+            "updatedAt": sv(timestamp),
+            "lastRequestId": sv(request_id),
+        }
+        patch_doc(plan_path, fields).raise_for_status()
+        check = get_doc(plan_path); check.raise_for_status()
+        pc = decode_fields(check.json())
+        if pc.get("status") != "concluido" or [int(v) for v in (pc.get("completedValves") or [])] != valves:
+            raise RuntimeError(f"releitura não confirmou histórico mensal {plan_id}")
+        written.append({"planId": plan_id, "month": month, "valves": valves, "completionBlocks": pc.get("completionBlocks") or []})
+
+    cycle_path = f"maintenance_cycle_state/{line}"
+    cr = get_doc(cycle_path); cr.raise_for_status()
+    cycle_doc = cr.json(); current = decode_fields(cycle_doc)
+    completed = int(cfg.get("completedThrough", current.get("completedThrough") or 0))
+    next_valve = int(cfg.get("nextValve", current.get("nextValve") or (completed + 1)))
+    cycle_fields = cycle_doc.get("fields", {}).copy()
+    cycle_fields["lastCompletedValve"] = iv(completed)
+    cycle_fields["completedThrough"] = iv(completed)
+    cycle_fields["completedCount"] = iv(completed)
+    cycle_fields["baselineCompletedCount"] = iv(completed)
+    cycle_fields["nextValve"] = iv(next_valve)
+    cycle_fields["source"] = sv("chatgpt_field_history")
+    cycle_fields["note"] = sv(str(cfg.get("cycleNote", "")).strip() or f"Histórico preventivo mensal confirmado até V{completed}; próxima V{next_valve}.")
+    cycle_fields["updatedAt"] = sv(timestamp)
+    cycle_fields["lastRequestId"] = sv(request_id)
+    patch_doc(cycle_path, cycle_fields).raise_for_status()
+    cc = decode_fields(get_doc(cycle_path).json())
+    if int(cc.get("completedThrough") or 0) != completed or int(cc.get("nextValve") or 0) != next_valve:
+        raise RuntimeError("releitura não confirmou o marco do ciclo")
+
+    return {
+        "status": "verified",
+        "requestId": request_id,
+        "requestedAt": requested_at,
+        "operation": "preventive_history_months",
+        "line": line,
+        "completedThrough": completed,
+        "nextValve": next_valve,
+        "months": written,
+        "verifiedAt": now_iso(),
+        "message": "Histórico mensal preventivo e marco do ciclo confirmados após releitura do Firebase."
+    }
+
 def validate_sap_order(cfg):
     order = str(cfg.get("sapOrderNumber", "")).strip()
     line = str(cfg.get("line", "")).strip()
@@ -580,6 +675,8 @@ def main():
             result = apply_preventive_cycle_plan(cfg)
         elif operation == "preventive_cycle_catchup":
             result = apply_preventive_cycle_catchup(cfg)
+        elif operation == "preventive_history_months":
+            result = apply_preventive_history_months(cfg)
         elif operation == "sap_order_upsert":
             result = apply_sap_order_upsert(cfg)
         else:
