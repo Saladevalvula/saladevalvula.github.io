@@ -1,65 +1,50 @@
 {
   "status": "verified",
-  "requestedAt": "2026-09-21T08:59:11-03:00",
-  "verifiedAt": "2026-09-21T11:59:38.668584+00:00",
+  "requestedAt": "2026-12-05T11:15:00-03:00",
+  "verifiedAt": "2026-12-05T14:14:03.738165+00:00",
   "items": [
     {
-      "pageId": "3e2c5fcf-62b4-8138-ac50-d1901495ba14",
+      "pageId": "42dc5fcf-62b4-81e7-ae50-d876b16edb47",
       "status": "verified",
-      "line": "514",
+      "line": "512",
       "valve": "65",
       "records": [
         {
-          "recordId": "notion-125de6cbfdee495087ed",
+          "recordId": "notion-039ed0988a033ad91871",
           "subset": "Geral",
-          "type": "inspecao",
-          "status": "ok",
-          "notionPageId": "3e2c5fcf-62b4-8138-ac50-d1901495ba14"
+          "type": "corretiva",
+          "status": "pendente",
+          "notionPageId": "42dc5fcf-62b4-81e7-ae50-d876b16edb47"
         }
       ]
     },
     {
-      "pageId": "3e2c5fcf-62b4-814d-8830-fc38c69374d3",
+      "pageId": "42dc5fcf-62b4-814d-8c76-f157a3643984",
       "status": "verified",
-      "line": "514",
-      "valve": "72",
+      "line": "512",
+      "valve": "90",
       "records": [
         {
-          "recordId": "notion-d4eb7c20dc3dce082cae",
-          "subset": "Geral",
-          "type": "inspecao",
+          "recordId": "notion-7273ca189563c0217329",
+          "subset": "SONDA",
+          "type": "corretiva",
           "status": "ok",
-          "notionPageId": "3e2c5fcf-62b4-814d-8830-fc38c69374d3"
+          "notionPageId": "42dc5fcf-62b4-814d-8c76-f157a3643984"
         }
       ]
     },
     {
-      "pageId": "3e2c5fcf-62b4-81f2-8f45-ed66c0214a2a",
+      "pageId": "42dc5fcf-62b4-8115-80bf-c884f50c5173",
       "status": "verified",
-      "line": "514",
-      "valve": "27",
+      "line": "512",
+      "valve": "91",
       "records": [
         {
-          "recordId": "notion-6c163bd03596eb9bfcbc",
-          "subset": "Geral",
-          "type": "inspecao",
+          "recordId": "notion-126ac7456cf6381a0009",
+          "subset": "SONDA",
+          "type": "corretiva",
           "status": "ok",
-          "notionPageId": "3e2c5fcf-62b4-81f2-8f45-ed66c0214a2a"
-        }
-      ]
-    },
-    {
-      "pageId": "3e2c5fcf-62b4-814d-8800-ec7bf2658e25",
-      "status": "verified",
-      "line": "514",
-      "valve": "28",
-      "records": [
-        {
-          "recordId": "notion-2c68e76007fdb57c51c2",
-          "subset": "Geral",
-          "type": "inspecao",
-          "status": "ok",
-          "notionPageId": "3e2c5fcf-62b4-814d-8800-ec7bf2658e25"
+          "notionPageId": "42dc5fcf-62b4-8115-80bf-c884f50c5173"
         }
       ]
     }
