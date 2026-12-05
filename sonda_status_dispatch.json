@@ -1,5 +1,16 @@
 {
-  "enabled": false,
-  "requestedAt": "2026-08-27T14:47:00-03:00",
-  "items": []
+  "enabled": true,
+  "requestedAt": "2026-12-05T11:16:01-03:00",
+  "items": [
+    {
+      "line": "512",
+      "valve": "90",
+      "status": "ok"
+    },
+    {
+      "line": "512",
+      "valve": "91",
+      "status": "ok"
+    }
+  ]
 }
