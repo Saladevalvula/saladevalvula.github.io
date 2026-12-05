@@ -1,12 +1,17 @@
 {
   "status": "verified",
-  "requestedAt": "2026-08-27T14:47:00-03:00",
-  "verifiedAt": "2026-08-27T17:51:27.433788+00:00",
+  "requestedAt": "2026-12-05T11:16:01-03:00",
+  "verifiedAt": "2026-12-05T14:16:29.036487+00:00",
   "items": [
     {
       "line": "512",
-      "valve": "157",
-      "sonda_status": "jumpeada"
+      "valve": "90",
+      "sonda_status": "ok"
+    },
+    {
+      "line": "512",
+      "valve": "91",
+      "sonda_status": "ok"
     }
   ],
   "message": "sonda_status confirmado após releitura do Firebase."
