@@ -1,14 +1,14 @@
 {
   "status": "verified",
   "schema": "history_v2",
-  "pageId": "42dc5fcf-62b4-81e7-ae50-d876b16edb47",
-  "requestedAt": "2026-12-05T11:02:21-03:00",
-  "verifiedAt": "2026-12-05T14:02:54.503829+00:00",
+  "pageId": "42dc5fcf-62b4-814d-8c76-f157a3643984",
+  "requestedAt": "2026-12-05T11:06:14-03:00",
+  "verifiedAt": "2026-12-05T14:06:53.233999+00:00",
   "line": "512",
-  "valve": "65",
+  "valve": "90",
   "records": [
     {
-      "subset": "Geral",
+      "subset": "SONDA",
       "type": "corretiva",
       "count": 1
     }
