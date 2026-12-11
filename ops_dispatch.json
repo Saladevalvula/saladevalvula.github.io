@@ -1,5 +1,5 @@
 {
-  "enabled": true,
+  "enabled": false,
   "requestId": "pcm-512-20261211-v76-v89",
   "requestedAt": "2026-12-11T17:18:10-03:00",
   "operation": "preventive_month_progress",
