@@ -1,59 +1,38 @@
 {
   "status": "verified",
-  "requestId": "pcm-512-history-oct-nov-20261204",
-  "requestedAt": "2026-12-04T15:53:00-03:00",
-  "operation": "preventive_history_months",
+  "requestId": "pcm-512-20261211-v76-v89",
+  "requestedAt": "2026-12-11T17:18:10-03:00",
+  "operation": "preventive_month_progress",
   "line": "512",
-  "completedThrough": 75,
-  "nextValve": 76,
-  "months": [
-    {
-      "planId": "2026-10-512",
-      "month": "2026-10",
-      "valves": [
-        49,
-        50,
-        51,
-        52,
-        53,
-        54,
-        55,
-        56,
-        57,
-        58,
-        59,
-        60,
-        61,
-        62
-      ],
-      "completionBlocks": [
-        "V49–V55",
-        "V56–V62"
-      ]
-    },
-    {
-      "planId": "2026-11-512",
-      "month": "2026-11",
-      "valves": [
-        63,
-        64,
-        65,
-        66,
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75
-      ],
-      "completionBlocks": [
-        "V63–V75"
-      ]
-    }
+  "month": "2026-12",
+  "plannedValves": [
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89
   ],
-  "verifiedAt": "2026-12-04T18:52:58.753291+00:00",
-  "message": "Histórico mensal preventivo e marco do ciclo confirmados após releitura do Firebase."
+  "completedValves": [
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82
+  ],
+  "completedThrough": 82,
+  "nextValve": 83,
+  "planStatus": "em_andamento",
+  "verifiedAt": "2026-12-11T20:18:28.699268+00:00",
+  "message": "Progresso preventivo mensal e ciclo confirmados após releitura do Firebase."
 }
