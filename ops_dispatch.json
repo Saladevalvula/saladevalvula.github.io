@@ -1,6 +1,35 @@
 {
-  "enabled": false,
-  "requestId": "",
-  "requestedAt": "2026-12-04T15:54:00-03:00",
-  "operation": ""
+  "enabled": true,
+  "requestId": "pcm-512-20261211-v76-v89",
+  "requestedAt": "2026-12-11T17:18:10-03:00",
+  "operation": "preventive_month_progress",
+  "line": "512",
+  "month": "2026-12",
+  "previousCompletedThrough": 75,
+  "plannedValves": [
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89
+  ],
+  "completedValves": [
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82
+  ],
+  "note": "Meta mensal de 14 válvulas na L512. Dezembro/2026: V76–V82 concluídas; próxima V83; bloco mensal segue até V89."
 }
