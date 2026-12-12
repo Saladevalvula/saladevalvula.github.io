@@ -1,11 +1,11 @@
 {
   "status": "verified",
   "schema": "history_v2",
-  "pageId": "434c5fcf-62b4-81b8-b000-d843448226d1",
-  "requestedAt": "2026-12-12T10:16:07-03:00",
-  "verifiedAt": "2026-12-12T13:32:37.635514+00:00",
+  "pageId": "434c5fcf-62b4-8176-b64c-c0e60bd98c75",
+  "requestedAt": "2026-12-12T10:32:57-03:00",
+  "verifiedAt": "2026-12-12T13:49:41.139553+00:00",
   "line": "512",
-  "valve": "89",
+  "valve": "114",
   "records": [
     {
       "subset": "V8",
