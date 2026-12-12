@@ -1,26 +1,10 @@
 {
   "status": "verified",
-  "requestId": "pcm-512-20261211-v76-v89",
-  "requestedAt": "2026-12-11T17:18:10-03:00",
-  "operation": "preventive_month_progress",
+  "requestId": "pcm-512-correction-20261212-v76-v89",
+  "requestedAt": "2026-12-12T11:14:30-03:00",
+  "operation": "preventive_plan_correction",
   "line": "512",
-  "month": "2026-12",
-  "plannedValves": [
-    76,
-    77,
-    78,
-    79,
-    80,
-    81,
-    82,
-    83,
-    84,
-    85,
-    86,
-    87,
-    88,
-    89
-  ],
+  "currentMonth": "2026-12",
   "completedValves": [
     76,
     77,
@@ -32,7 +16,15 @@
   ],
   "completedThrough": 82,
   "nextValve": 83,
-  "planStatus": "em_andamento",
-  "verifiedAt": "2026-12-11T20:18:28.699268+00:00",
-  "message": "Progresso preventivo mensal e ciclo confirmados após releitura do Firebase."
+  "nextValves": [
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89
+  ],
+  "verifiedAt": "2026-12-12T14:20:06.641787+00:00",
+  "message": "Bloco preventivo corrigido e próximo bloco salvo após releitura do Firebase."
 }
