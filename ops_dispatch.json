@@ -1,28 +1,11 @@
 {
-  "enabled": false,
-  "requestId": "pcm-512-20261211-v76-v89",
-  "requestedAt": "2026-12-11T17:18:10-03:00",
-  "operation": "preventive_month_progress",
+  "enabled": true,
+  "requestId": "pcm-512-correction-20261212-v76-v89",
+  "requestedAt": "2026-12-12T11:14:30-03:00",
+  "operation": "preventive_plan_correction",
   "line": "512",
-  "month": "2026-12",
-  "previousCompletedThrough": 75,
-  "plannedValves": [
-    76,
-    77,
-    78,
-    79,
-    80,
-    81,
-    82,
-    83,
-    84,
-    85,
-    86,
-    87,
-    88,
-    89
-  ],
-  "completedValves": [
+  "currentMonth": "2026-12",
+  "currentValves": [
     76,
     77,
     78,
@@ -31,5 +14,16 @@
     81,
     82
   ],
-  "note": "Meta mensal de 14 válvulas na L512. Dezembro/2026: V76–V82 concluídas; próxima V83; bloco mensal segue até V89."
+  "nextValves": [
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89
+  ],
+  "currentNote": "Correção confirmada em 12/12/2026: em dezembro foram realizadas somente V76–V82.",
+  "cycleNote": "Preventiva concluída até V82; próxima preventiva será V83–V89. V89 citada em 12/12/2026 é corretiva separada e não conta como preventiva.",
+  "nextNote": "Próximo bloco preventivo confirmado: V83–V89. Mês e data ainda não informados."
 }
