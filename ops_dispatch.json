@@ -1,5 +1,5 @@
 {
-  "enabled": true,
+  "enabled": false,
   "requestId": "pcm-512-correction-20261212-v76-v89",
   "requestedAt": "2026-12-12T11:14:30-03:00",
   "operation": "preventive_plan_correction",
