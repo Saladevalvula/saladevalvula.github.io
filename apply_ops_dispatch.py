@@ -503,6 +503,128 @@ def apply_preventive_month_progress(cfg):
         "message": "Progresso preventivo mensal e ciclo confirmados após releitura do Firebase."
     }
 
+
+def apply_preventive_plan_correction(cfg):
+    line = str(cfg.get("line", "")).strip()
+    if line not in MAX_VALVES:
+        raise ValueError("linha inválida")
+    current_month = str(cfg.get("currentMonth", "")).strip()
+    current_valves = normalize_valves(cfg.get("currentValves", []), line)
+    next_valves = normalize_valves(cfg.get("nextValves", []), line)
+    request_id = str(cfg.get("requestId", "")).strip()
+    requested_at = str(cfg.get("requestedAt", ""))
+    if len(current_month) != 7 or current_month[4] != "-":
+        raise ValueError("currentMonth deve ser YYYY-MM")
+    if not current_valves or current_valves != list(range(current_valves[0], current_valves[-1] + 1)):
+        raise ValueError("currentValves deve ser sequencial")
+    if not next_valves or next_valves != list(range(next_valves[0], next_valves[-1] + 1)):
+        raise ValueError("nextValves deve ser sequencial")
+    if next_valves[0] != current_valves[-1] + 1:
+        raise ValueError("nextValves deve continuar após currentValves")
+    timestamp = now_iso()
+    through = current_valves[-1]
+    next_valve = next_valves[0]
+
+    current_path = f"maintenance_plans/{current_month}-{line}"
+    cr = get_doc(current_path)
+    current_doc = cr.json() if cr.status_code == 200 else None
+    if cr.status_code not in (200, 404):
+        cr.raise_for_status()
+    current_fields = {
+        "month": sv(current_month),
+        "line": sv(line),
+        "targetCount": iv(len(current_valves)),
+        "startValve": iv(current_valves[0]),
+        "endValve": iv(current_valves[-1]),
+        "valves": ints(current_valves),
+        "completedValves": ints(current_valves),
+        "linkedSapOrderIds": preserve(current_doc, "linkedSapOrderIds", strings([])),
+        "status": sv("concluido"),
+        "plannedDate": preserve(current_doc, "plannedDate", sv("")),
+        "previousCompletedThrough": iv(current_valves[0] - 1),
+        "source": sv("chatgpt_field_correction"),
+        "completionBlocks": strings([f"V{current_valves[0]}–V{current_valves[-1]}"]),
+        "note": sv(str(cfg.get("currentNote", "")).strip()),
+        "createdAt": preserve(current_doc, "createdAt", sv(timestamp)),
+        "updatedAt": sv(timestamp),
+        "lastRequestId": sv(request_id),
+    }
+    patch_doc(current_path, current_fields).raise_for_status()
+
+    cycle_path = f"maintenance_cycle_state/{line}"
+    rr = get_doc(cycle_path)
+    cycle_doc = rr.json() if rr.status_code == 200 else None
+    if rr.status_code not in (200, 404):
+        rr.raise_for_status()
+    cycle_fields = {
+        "line": sv(line),
+        "lastCompletedValve": iv(through),
+        "completedThrough": iv(through),
+        "completedCount": iv(through),
+        "baselineCompletedCount": iv(through),
+        "sapCompletedValves": preserve(cycle_doc, "sapCompletedValves", ints([])),
+        "nextValve": iv(next_valve),
+        "cycleMax": iv(MAX_VALVES[line]),
+        "source": sv("chatgpt_field_correction"),
+        "baselineOnly": bv(True),
+        "note": sv(str(cfg.get("cycleNote", "")).strip()),
+        "createdAt": preserve(cycle_doc, "createdAt", sv(timestamp)),
+        "updatedAt": sv(timestamp),
+        "lastRequestId": sv(request_id),
+    }
+    patch_doc(cycle_path, cycle_fields).raise_for_status()
+
+    next_path = f"maintenance_plans/next-{line}"
+    nr = get_doc(next_path)
+    next_doc = nr.json() if nr.status_code == 200 else None
+    if nr.status_code not in (200, 404):
+        nr.raise_for_status()
+    next_fields = {
+        "month": sv("A definir"),
+        "line": sv(line),
+        "targetCount": iv(len(next_valves)),
+        "startValve": iv(next_valves[0]),
+        "endValve": iv(next_valves[-1]),
+        "valves": ints(next_valves),
+        "completedValves": ints([]),
+        "linkedSapOrderIds": preserve(next_doc, "linkedSapOrderIds", strings([])),
+        "status": sv("planejado"),
+        "plannedDate": sv("A definir"),
+        "previousCompletedThrough": iv(through),
+        "source": sv("chatgpt_field_correction"),
+        "completionBlocks": strings([]),
+        "note": sv(str(cfg.get("nextNote", "")).strip()),
+        "createdAt": preserve(next_doc, "createdAt", sv(timestamp)),
+        "updatedAt": sv(timestamp),
+        "lastRequestId": sv(request_id),
+    }
+    patch_doc(next_path, next_fields).raise_for_status()
+
+    cur = decode_fields(get_doc(current_path).json())
+    cyc = decode_fields(get_doc(cycle_path).json())
+    nxt = decode_fields(get_doc(next_path).json())
+    if cur.get("status") != "concluido" or [int(v) for v in (cur.get("completedValves") or [])] != current_valves:
+        raise RuntimeError("releitura não confirmou bloco atual corrigido")
+    if int(cyc.get("completedThrough") or 0) != through or int(cyc.get("nextValve") or 0) != next_valve:
+        raise RuntimeError("releitura não confirmou ciclo corrigido")
+    if nxt.get("status") != "planejado" or [int(v) for v in (nxt.get("valves") or [])] != next_valves:
+        raise RuntimeError("releitura não confirmou próximo bloco")
+
+    return {
+        "status": "verified",
+        "requestId": request_id,
+        "requestedAt": requested_at,
+        "operation": "preventive_plan_correction",
+        "line": line,
+        "currentMonth": current_month,
+        "completedValves": current_valves,
+        "completedThrough": through,
+        "nextValve": next_valve,
+        "nextValves": next_valves,
+        "verifiedAt": now_iso(),
+        "message": "Bloco preventivo corrigido e próximo bloco salvo após releitura do Firebase."
+    }
+
 def validate_sap_order(cfg):
     order = str(cfg.get("sapOrderNumber", "")).strip()
     line = str(cfg.get("line", "")).strip()
@@ -789,6 +911,8 @@ def main():
             result = apply_preventive_history_months(cfg)
         elif operation == "preventive_month_progress":
             result = apply_preventive_month_progress(cfg)
+        elif operation == "preventive_plan_correction":
+            result = apply_preventive_plan_correction(cfg)
         elif operation == "sap_order_upsert":
             result = apply_sap_order_upsert(cfg)
         else:
