@@ -1,69 +1,28 @@
 {
   "status": "verified",
-  "requestedAt": "2026-12-12T13:57:00-03:00",
-  "verifiedAt": "2026-12-12T16:56:43.715371+00:00",
-  "count": 5,
+  "requestedAt": "2026-12-13T02:59:21.370Z",
+  "verifiedAt": "2026-12-13T02:59:47.699769+00:00",
+  "count": 2,
   "items": [
     {
-      "pageId": "434c5fcf-62b4-811a-8892-d9e9c988c452",
-      "line": "512",
-      "valve": "2",
+      "pageId": "435c5fcf-62b4-8129-beb3-e38796817346",
+      "line": "513",
+      "valve": "27",
       "records": [
         {
-          "subset": "V8",
-          "type": "corretiva",
-          "count": 1
-        },
-        {
-          "subset": "Membrana",
+          "subset": "V7",
           "type": "corretiva",
           "count": 1
         }
       ]
     },
     {
-      "pageId": "434c5fcf-62b4-81da-ba26-e6bebfecbfe2",
-      "line": "512",
-      "valve": "4",
+      "pageId": "435c5fcf-62b4-818e-bd7d-c06bfa9c625d",
+      "line": "513",
+      "valve": "28",
       "records": [
         {
-          "subset": "Tucho",
-          "type": "corretiva",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "pageId": "434c5fcf-62b4-814d-878c-c930f6f03725",
-      "line": "512",
-      "valve": "26",
-      "records": [
-        {
-          "subset": "Tucho",
-          "type": "corretiva",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "pageId": "434c5fcf-62b4-81b8-b000-d843448226d1",
-      "line": "512",
-      "valve": "89",
-      "records": [
-        {
-          "subset": "Tucho",
-          "type": "corretiva",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "pageId": "434c5fcf-62b4-8176-b64c-c0e60bd98c75",
-      "line": "512",
-      "valve": "114",
-      "records": [
-        {
-          "subset": "Tucho",
+          "subset": "V3",
           "type": "corretiva",
           "count": 1
         }
