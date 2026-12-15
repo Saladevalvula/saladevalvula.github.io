@@ -1,6 +1,6 @@
 {
-  "enabled": false,
-  "requestedAt": "2026-12-14T22:10:23.456-03:00",
-  "mode": "preventive",
+  "enabled": true,
+  "requestedAt": "2026-12-14T22:10:43.743-03:00",
+  "mode": "opportunities",
   "line": "512"
 }
