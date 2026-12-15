@@ -158,7 +158,18 @@
     return -1;
   }
 
+  function detectReportMonth(matrix) {
+    for (let i = 0; i < Math.min(matrix.length, 10); i++) {
+      for (const cell of (matrix[i] || [])) {
+        const m = normalize(cell).match(/(\d{2}\.\d{2}\.\d{4})/);
+        if (m) return parseSapDate(m[1]).slice(0, 7);
+      }
+    }
+    return '';
+  }
+
   function extractMandatoryOrders(matrix) {
+    const reportMonth = detectReportMonth(matrix);
     const headerRow = findHeaderRow(matrix);
     if (headerRow < 0) throw new Error('Cabeçalho do IW38 não encontrado.');
     const headers = matrix[headerRow].map(normalize);
@@ -198,7 +209,7 @@
         isValveMandatory: true
       });
     }
-    return out;
+    return reportMonth ? out.filter(o => o.month === reportMonth) : out;
   }
 
   window.openIW38Import = function() {
