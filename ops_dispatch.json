@@ -25,5 +25,6 @@
   ],
   "currentNote": "Correção confirmada em 12/12/2026: em dezembro foram realizadas somente V76–V82.",
   "cycleNote": "Preventiva concluída até V82; próxima preventiva será V83–V89. V89 citada em 12/12/2026 é corretiva separada e não conta como preventiva.",
-  "nextNote": "Próximo bloco preventivo confirmado: V83–V89. Mês e data ainda não informados."
+  "nextNote": "Próximo bloco preventivo confirmado: V83–V89. Mês e data ainda não informados.",
+  "validation": "iw38-auto-close-v2"
 }
