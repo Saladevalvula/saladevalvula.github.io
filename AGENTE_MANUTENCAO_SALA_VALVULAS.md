@@ -400,7 +400,9 @@ Na importação:
 - guardar `sapSystemStatus`;
 - guardar `sapActualEndDate` quando houver;
 - `sapConfirmed=true` quando o IW38 trouxer `CONF` e/ou `Fim real`;
-- confirmação no SAP é informação separada da execução física registrada no app;
+- se uma ordem que JÁ estava `programada` ou `em_execucao` reaparecer no IW38 com `CONF` e `Fim real`, o app considera essa confirmação como evidência da execução e conclui automaticamente a preventiva daquela faixa;
+- usar `Fim real` como `executedAt` da preventiva automática; não usar data de importação como data de execução;
+- ordem apenas `aguardando`/`recebida` não deve ser concluída automaticamente, mesmo que venha confirmada; isso evita atribuir uma faixa retroativamente sem programação prévia;
 - somente uma ordem por linha deve ficar `programada`;
 - as demais ficam `aguardando`;
 - a ordem ativa recebe a faixa a partir de `maintenance_cycle_state.nextValve`.
@@ -413,8 +415,29 @@ Estados esperados das ordens no app:
 - `concluida`;
 - `cancelada` quando aplicável.
 
-Para concluir uma ordem depois que o usuário informar que realizou a preventiva, usar a operação:
-`preventive_order_complete` em `ops_dispatch.json`.
+Quando o usuário importar/enviar um IW38 novo:
+1. comparar as ordens do arquivo com as ordens já existentes no app;
+2. se uma ordem JÁ PROGRAMADA vier com `CONF` + `Fim real`, o app faz a baixa automática no Firebase:
+   - ordem -> `concluida`;
+   - plano da ordem -> `concluido`;
+   - histórico V2 preventivo gravado em cada válvula da faixa;
+   - ciclo avançado;
+   - `lastPreventiveExecutedAt = Fim real`;
+   - `nextSuggestedDate = Fim real + 15 dias`;
+   - próxima ordem da mesma linha -> `programada`;
+3. a baixa automática cria/atualiza `preventive_notion_sync_queue/{ordem}` com `status = pendente`.
+
+O navegador do app não possui credencial do Notion. Portanto a baixa automática do IW38 fecha o lado app/Firebase imediatamente e deixa a sincronização Notion explicitamente pendente.
+
+Quando o IW38 for enviado ao agente neste chat, ou quando o agente encontrar itens pendentes em `notionSyncQueue`, ele deve completar a sincronização com o Notion antes de declarar "registrado nos dois":
+- criar/atualizar a página preventiva correspondente no Notion;
+- preservar número SAP, linha, faixa e `Fim real`;
+- chamar `preventive_order_complete` com o PageId criado;
+- reler Firebase;
+- confirmar que `notionSyncPending = false`;
+- confirmar que `preventive_notion_sync_queue/{ordem}.status = sincronizado`.
+
+A operação `preventive_order_complete` também serve para reconciliar uma baixa já feita automaticamente pelo IW38 com o Notion, sem criar uma segunda ordem/preventiva.
 
 Payload mínimo:
 
@@ -451,12 +474,13 @@ A operação:
 - atribui a nova faixa sequencial;
 - relê os documentos antes de retornar `verified`.
 
-O leitor `mode: preventive` retorna também `sapOrders` da linha. Usar esse retorno para confirmar:
+O leitor `mode: preventive` retorna também `sapOrders` e `notionSyncQueue` da linha. Usar esse retorno para confirmar:
 - ordem ativa;
 - faixa atribuída;
 - ordens aguardando;
 - ordens concluídas;
-- `sapConfirmed` e `sapActualEndDate` vindos do IW38.
+- `sapConfirmed` e `sapActualEndDate` vindos do IW38;
+- baixas automáticas ainda pendentes de sincronização com o Notion.
 
 Datas-base iniciais usadas para começar o novo controle, a partir das últimas datas reais disponíveis:
 - L512: próxima referência 27/12/2026;
