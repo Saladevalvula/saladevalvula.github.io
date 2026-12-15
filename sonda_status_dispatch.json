@@ -1,36 +1,5 @@
 {
-  "enabled": true,
+  "enabled": false,
   "requestedAt": "2026-12-15T00:59:24.677Z",
-  "items": [
-    {
-      "line": "512",
-      "valve": "22",
-      "status": "jumpeada"
-    },
-    {
-      "line": "512",
-      "valve": "29",
-      "status": "jumpeada"
-    },
-    {
-      "line": "512",
-      "valve": "37",
-      "status": "jumpeada"
-    },
-    {
-      "line": "512",
-      "valve": "74",
-      "status": "ok"
-    },
-    {
-      "line": "512",
-      "valve": "111",
-      "status": "jumpeada"
-    },
-    {
-      "line": "512",
-      "valve": "157",
-      "status": "jumpeada"
-    }
-  ]
+  "items": []
 }
