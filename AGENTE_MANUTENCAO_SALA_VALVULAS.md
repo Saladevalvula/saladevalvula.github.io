@@ -104,6 +104,122 @@ se o usuário diz que elevou individual para manter a linha rodando, mas precisa
 - histórico da atuação realizada;
 - pendência/oportunidade separada para a troca futura.
 
+## Como consultar / "ver" o app corretamente
+
+O agente não precisa abrir a interface visual do app para conferir se um dado existe. A fonte de verdade operacional é o Firebase usado pelo app.
+
+Foi criado um leitor somente de consulta:
+
+- `app_read_request.json`
+- `.github/workflows/read-app-state.yml`
+- `read_app_state.py`
+- `app_read_status.json`
+
+Esse leitor NÃO grava, altera ou apaga dados no Firebase.
+
+### Regra de leitura
+
+Sempre usar um `requestedAt` novo, atualizar `app_read_request.json`, aguardar a Action `Read app Firebase state` concluir e então ler `app_read_status.json`.
+
+Só confiar no resultado se:
+- `status = "verified"`;
+- `requestedAt` for o mesmo da solicitação atual;
+- linha/válvula/modo corresponderem ao que foi pedido.
+
+Depois da leitura, deixar `app_read_request.json` com `enabled: false`.
+
+### Modo valve — consultar uma válvula
+
+Payload de exemplo:
+
+```json
+{
+  "enabled": true,
+  "requestedAt": "AAAA-MM-DDTHH:MM:SS-03:00",
+  "mode": "valve",
+  "line": "512",
+  "valve": "89"
+}
+```
+
+O retorno contém:
+- `parent`: documento pai da válvula, incluindo `sonda_status` e dados legados;
+- `historyV2`: histórico atual usado pela automação Notion → Firebase;
+- `historyLegacy`: histórico antigo armazenado no array `historico` do documento pai;
+- `opportunities`: oportunidades abertas daquela válvula.
+
+Para registros feitos pelos agentes via Notion/dispatch, o `historyV2` é a referência principal.
+
+IMPORTANTE: algumas telas antigas do `index.html` ainda leem o array legado `historico` do documento pai. Portanto:
+- "está salvo no Firebase/app backend" pode ser comprovado por `historyV2`;
+- "está visível exatamente na tela atual do histórico" só deve ser afirmado após conferir a interface/código correspondente;
+- não confundir ausência no `historyLegacy` com ausência no Firebase V2.
+
+### Modo opportunities — consultar oportunidades abertas
+
+Exemplo de uma linha:
+
+```json
+{
+  "enabled": true,
+  "requestedAt": "AAAA-MM-DDTHH:MM:SS-03:00",
+  "mode": "opportunities",
+  "line": "512"
+}
+```
+
+Exemplo de uma válvula específica:
+
+```json
+{
+  "enabled": true,
+  "requestedAt": "AAAA-MM-DDTHH:MM:SS-03:00",
+  "mode": "opportunities",
+  "line": "512",
+  "valve": "4"
+}
+```
+
+### Modo preventive — consultar preventiva/ciclo
+
+```json
+{
+  "enabled": true,
+  "requestedAt": "AAAA-MM-DDTHH:MM:SS-03:00",
+  "mode": "preventive",
+  "line": "512"
+}
+```
+
+O retorno mostra:
+- estado do ciclo;
+- `completedThrough`;
+- `nextValve`;
+- planos/blocos preventivos existentes.
+
+### Modo line — resumo de uma linha
+
+```json
+{
+  "enabled": true,
+  "requestedAt": "AAAA-MM-DDTHH:MM:SS-03:00",
+  "mode": "line",
+  "line": "512"
+}
+```
+
+Retorna os documentos-pai das válvulas da linha, estado de sonda e oportunidades abertas. Use `mode: valve` para investigar o histórico completo de uma válvula específica.
+
+### Como responder quando o usuário pergunta "já está registrado?"
+
+1. Consultar o Notion para localizar o PageId correto.
+2. Usar `mode: valve` para reler a válvula no Firebase.
+3. Procurar o PageId em `historyV2[].notionPageId`.
+4. Conferir subset, tipo, status e descrição.
+5. Se for jumper/sonda, conferir também `parent.sonda_status`.
+6. Se houver pendência, conferir `opportunities`.
+7. Só então responder o que está confirmado e o que está faltando.
+
 ## Notion
 
 Data source:
