@@ -1,7 +1,8 @@
 /* Sala de Válvulas - importação IW38 e fila de preventivas mandatórias
  * Regra operacional: 1 ordem SAP = 1 preventiva.
- * O IW38 informa a ordem e o estado SAP; a execução física só é concluída
- * quando registrada pelo fluxo preventivo do projeto.
+ * O IW38 informa a ordem e o estado SAP. Quando uma ordem já PROGRAMADA
+ * reaparece confirmada com Fim real, o app conclui automaticamente a preventiva,
+ * grava o histórico e promove a próxima ordem da linha.
  */
 (() => {
   'use strict';
@@ -74,6 +75,163 @@
     const s = String(v || '').slice(0, 10);
     const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
     return m ? `${m[3]}/${m[2]}/${m[1]}` : (v || '-');
+  }
+
+  function addDaysIso(dateValue, days) {
+    const m = String(dateValue || '').slice(0, 10).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return '';
+    const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    d.setDate(d.getDate() + Number(days || 0));
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+
+  function nextValveAfter(line, valve) {
+    const n = Number(valve) + 1;
+    return n > MAX_VALVES[line] ? 1 : n;
+  }
+
+  async function completeProgrammedFromIw38(imported, programmedBeforeImport) {
+    if (!programmedBeforeImport || !['programada', 'em_execucao'].includes(programmedBeforeImport.status)) return null;
+    if (!imported.sapConfirmed || !imported.sapActualEndDate) return null;
+
+    const orderRef = db.collection('sap_orders').doc(imported.id);
+    const freshSnap = await orderRef.get();
+    if (!freshSnap.exists) throw new Error(`Ordem SAP ${imported.sapOrderNumber} não encontrada após importação.`);
+    const order = { id: freshSnap.id, ...freshSnap.data() };
+    if (!['programada', 'em_execucao'].includes(order.status)) return null;
+
+    const valves = Array.isArray(programmedBeforeImport.assignedValves)
+      ? programmedBeforeImport.assignedValves.map(Number).filter(Number.isFinite)
+      : [];
+    if (!valves.length) throw new Error(`Ordem SAP ${imported.sapOrderNumber} estava programada sem faixa de válvulas.`);
+
+    const executedAt = imported.sapActualEndDate;
+    const nextValve = nextValveAfter(imported.line, valves[valves.length - 1]);
+    const nextSuggestedDate = addDaysIso(executedAt, 15);
+    const now = new Date().toISOString();
+    const description = normalize(imported.description || order.description || 'Preventiva mandatória de válvulas');
+
+    const cycleRef = db.collection('maintenance_cycle_state').doc(imported.line);
+    const cycleSnap = await cycleRef.get();
+    const cycle = cycleSnap.exists ? cycleSnap.data() : {};
+
+    const batch = db.batch();
+
+    valves.forEach(valve => {
+      const rid = `sap-${imported.id}-v${valve}`;
+      const historyRef = db.collection('lines').doc(imported.line).collection('valves').doc(String(valve)).collection('history').doc(rid);
+      const parentRef = db.collection('lines').doc(imported.line).collection('valves').doc(String(valve));
+      batch.set(parentRef, { valveNumber: valve }, { merge: true });
+      batch.set(historyRef, {
+        id: rid,
+        timestamp: executedAt,
+        subset: 'Geral',
+        type: 'preventiva',
+        description: `[${imported.sapOrderNumber}] Preventiva mandatória concluída conforme confirmação do IW38. ${description}`,
+        executante: '',
+        turno: '',
+        status: 'ok',
+        isCritical: false,
+        source: 'iw38_sap_confirmation',
+        sapOrderId: imported.sapOrderNumber,
+        sapConfirmed: true,
+        sapActualEndDate: executedAt,
+        notionPageId: '',
+        notionSyncPending: true,
+        line: imported.line,
+        valve: String(valve),
+        createdAt: now,
+        updatedAt: now
+      }, { merge: true });
+    });
+
+    batch.set(orderRef, {
+      status: 'concluida',
+      appExecutionStatus: 'concluida',
+      executedAt,
+      executedValves: valves,
+      completionSource: 'iw38_confirmation',
+      notionSyncPending: true,
+      sapConfirmed: true,
+      sapActualEndDate: executedAt,
+      sapSystemStatus: imported.sapSystemStatus || order.sapSystemStatus || '',
+      updatedAt: now
+    }, { merge: true });
+
+    const planRef = db.collection('maintenance_plans').doc(imported.id);
+    batch.set(planRef, {
+      id: imported.id,
+      month: order.month || imported.month || monthFromDate(executedAt),
+      line: imported.line,
+      targetCount: valves.length,
+      startValve: valves[0],
+      endValve: valves[valves.length - 1],
+      valves,
+      completedValves: valves,
+      linkedSapOrderIds: [imported.sapOrderNumber],
+      sapOrderId: imported.sapOrderNumber,
+      status: 'concluido',
+      plannedDate: programmedBeforeImport.scheduledDate || order.scheduledDate || '',
+      executedAt,
+      sapBaseDate: imported.sapBaseDate || order.sapBaseDate || '',
+      completionSource: 'iw38_confirmation',
+      notionSyncPending: true,
+      source: 'iw38_queue',
+      updatedAt: now
+    }, { merge: true });
+
+    batch.set(cycleRef, {
+      line: imported.line,
+      lastCompletedValve: valves[valves.length - 1],
+      completedThrough: valves[valves.length - 1],
+      completedCount: valves[valves.length - 1],
+      baselineCompletedCount: valves[valves.length - 1],
+      nextValve,
+      cycleMax: MAX_VALVES[imported.line],
+      lastPreventiveExecutedAt: executedAt,
+      nextSuggestedDate,
+      lastSapOrderId: imported.sapOrderNumber,
+      source: 'iw38_sap_confirmation',
+      baselineOnly: false,
+      note: `Ordem SAP ${imported.sapOrderNumber} confirmada no IW38 em ${executedAt}; faixa V${valves[0]}–V${valves[valves.length - 1]} concluída. Próxima V${nextValve}.`,
+      updatedAt: now
+    }, { merge: true });
+
+    const queueRef = db.collection('preventive_notion_sync_queue').doc(imported.id);
+    batch.set(queueRef, {
+      status: 'pendente',
+      sapOrderNumber: imported.sapOrderNumber,
+      line: imported.line,
+      valves,
+      executedAt,
+      description,
+      sapSystemStatus: imported.sapSystemStatus || '',
+      sapActualEndDate: executedAt,
+      source: 'iw38_sap_confirmation',
+      createdAt: now,
+      updatedAt: now
+    }, { merge: true });
+
+    await batch.commit();
+
+    const [orderCheck, cycleCheck, planCheck] = await Promise.all([
+      orderRef.get(), cycleRef.get(), planRef.get()
+    ]);
+    const oc = orderCheck.data() || {};
+    const cc = cycleCheck.data() || {};
+    const pc = planCheck.data() || {};
+    if (oc.status !== 'concluida' || String(oc.executedAt || '').slice(0,10) !== executedAt) {
+      throw new Error(`Releitura não confirmou conclusão da ordem ${imported.sapOrderNumber}.`);
+    }
+    if (Number(cc.nextValve) !== nextValve || String(cc.nextSuggestedDate || '') !== nextSuggestedDate) {
+      throw new Error(`Releitura não confirmou avanço do ciclo da L${imported.line}.`);
+    }
+    if (pc.status !== 'concluido' || (pc.completedValves || []).length !== valves.length) {
+      throw new Error(`Releitura não confirmou conclusão do plano ${imported.sapOrderNumber}.`);
+    }
+
+    await ensureActiveOrder(imported.line);
+    return { order: imported.sapOrderNumber, line: imported.line, valves, executedAt, nextSuggestedDate };
   }
 
   function orderRows() {
@@ -244,26 +402,45 @@
   window.confirmIW38Import = async function() {
     if (!pendingImport.length) return;
     const now = new Date().toISOString();
+    const imported = pendingImport.map(o => ({ ...o }));
+    const before = Object.fromEntries(imported.map(o => [o.id, iw38Orders[o.id] ? { ...iw38Orders[o.id] } : null]));
     try {
       const batch = db.batch();
-      pendingImport.forEach(o => {
+      imported.forEach(o => {
         const ref = db.collection('sap_orders').doc(o.id);
         batch.set(ref, {
           ...o,
-          status: iw38Orders[o.id]?.status || 'recebida',
+          status: before[o.id]?.status || 'recebida',
           source: 'iw38_import',
-          importedAt: iw38Orders[o.id]?.importedAt || now,
+          importedAt: before[o.id]?.importedAt || now,
           updatedAt: now
         }, { merge: true });
       });
       await batch.commit();
-      for (const line of ['512', '513', '514']) {
-        if (pendingImport.some(o => o.line === line)) await ensureActiveOrder(line);
+
+      const completed = [];
+      for (const o of imported) {
+        const prior = before[o.id];
+        if (prior && ['programada', 'em_execucao'].includes(prior.status) && o.sapConfirmed && o.sapActualEndDate) {
+          const result = await completeProgrammedFromIw38(o, prior);
+          if (result) completed.push(result);
+        }
       }
-      const count = pendingImport.length;
+
+      for (const line of ['512', '513', '514']) {
+        if (imported.some(o => o.line === line) && !completed.some(x => x.line === line)) {
+          await ensureActiveOrder(line);
+        }
+      }
+
+      const count = imported.length;
       pendingImport = [];
       closeModal();
-      showToast(`${count} ordens IW38 registradas.`, 'success');
+      if (completed.length) {
+        showToast(`${count} ordens importadas · ${completed.length} preventiva(s) concluída(s) pelo IW38.`, 'success');
+      } else {
+        showToast(`${count} ordens IW38 registradas.`, 'success');
+      }
     } catch (err) {
       console.error(err);
       showToast(`Falha ao registrar IW38: ${err.message || err}`, 'error');
@@ -286,7 +463,7 @@
     const panel = document.createElement('div');
     panel.id = 'iw38-preventive-panel';
     panel.className = 'card-industrial p-4';
-    panel.innerHTML = `<div class="flex justify-between items-center gap-3"><div><div class="cmms-section-title mb-1">IW38 · ordens mandatórias</div><div class="text-sm text-gray-400">1 ordem SAP = 1 preventiva. A confirmação do SAP é exibida separadamente da execução registrada no app.</div></div><button onclick="openIW38Import()" class="btn-industrial bg-primary text-black px-4 py-3 text-xs whitespace-nowrap">IMPORTAR IW38</button><input id="iw38-file-input" type="file" accept=".xlsx,.xls" class="hidden" onchange="handleIW38Import(event)"></div><div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">${groups}</div>`;
+    panel.innerHTML = `<div class="flex justify-between items-center gap-3"><div><div class="cmms-section-title mb-1">IW38 · ordens mandatórias</div><div class="text-sm text-gray-400">1 ordem SAP = 1 preventiva. Se uma ordem já programada voltar no IW38 com CONF + Fim real, o app conclui a preventiva e programa a próxima automaticamente.</div></div><button onclick="openIW38Import()" class="btn-industrial bg-primary text-black px-4 py-3 text-xs whitespace-nowrap">IMPORTAR IW38</button><input id="iw38-file-input" type="file" accept=".xlsx,.xls" class="hidden" onchange="handleIW38Import(event)"></div><div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">${groups}</div>`;
 
     const root = container.querySelector('.space-y-4') || container.firstElementChild || container;
     root.insertAdjacentElement('afterbegin', panel);
