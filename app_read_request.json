@@ -1,7 +1,6 @@
 {
-  "enabled": false,
-  "requestedAt": "2026-12-14T22:11:26.539-03:00",
-  "mode": "valve",
-  "line": "512",
-  "valve": "4"
+  "enabled": true,
+  "requestedAt": "2026-12-14T18:41:27-03:00",
+  "mode": "preventive",
+  "line": "512"
 }
