@@ -5,13 +5,15 @@ O arquivo de dispatch fica sem credenciais. A FIREBASE_KEY vem apenas de Secrets
 Operações suportadas:
 - preventive_cycle_plan: posição do ciclo + programação mensal, opcionalmente ligada a ordens SAP;
 - sap_order_upsert: cria/atualiza uma ordem SAP, registra histórico e, quando concluída,
-  transforma as válvulas vinculadas em preventivas reais no histórico/painel.
+  transforma as válvulas vinculadas em preventivas reais no histórico/painel;
+- preventive_order_complete: conclui uma ordem mandatória, grava o histórico da faixa,
+  avança o ciclo e programa a próxima ordem da linha.
 """
 import json
 import os
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -886,6 +888,291 @@ def apply_sap_order_upsert(cfg):
     }
 
 
+
+ORDER_TARGETS = {"512": 7, "513": 7, "514": 5}
+
+
+def make_sequence(line, start, count):
+    out = []
+    n = int(start)
+    for _ in range(int(count)):
+        out.append(n)
+        n += 1
+        if n > MAX_VALVES[line]:
+            n = 1
+    return out
+
+
+def parse_execution_day(value):
+    text = str(value or "").strip()
+    if not text:
+        raise ValueError("executedAt obrigatório")
+    raw = text[:10]
+    try:
+        day = datetime.strptime(raw, "%Y-%m-%d")
+    except ValueError as exc:
+        raise ValueError("executedAt deve começar com YYYY-MM-DD") from exc
+    return text, day
+
+
+def list_collection_docs(path, page_size=500):
+    r = requests.get(f"{ROOT}/{path}?pageSize={page_size}&key={FIREBASE_KEY}", timeout=30)
+    if r.status_code == 404:
+        return []
+    r.raise_for_status()
+    return r.json().get("documents", [])
+
+
+def apply_preventive_order_complete(cfg):
+    line = str(cfg.get("line", "")).strip()
+    if line not in MAX_VALVES:
+        raise ValueError("linha inválida")
+    order = str(cfg.get("sapOrderNumber", "")).strip()
+    if not order:
+        raise ValueError("sapOrderNumber obrigatório")
+    order_id = safe_id(order)
+    valves = normalize_valves(cfg.get("valves", []), line)
+    if not valves:
+        raise ValueError("valves obrigatório")
+    expected_sequence = make_sequence(line, valves[0], len(valves))
+    if valves != expected_sequence:
+        raise ValueError("valves deve ser uma sequência contínua, incluindo virada do ciclo quando aplicável")
+
+    executed_at, executed_day = parse_execution_day(cfg.get("executedAt"))
+    next_date = (executed_day + timedelta(days=15)).strftime("%Y-%m-%d")
+    notion_page_id = str(cfg.get("notionPageId", "")).strip()
+    if not notion_page_id:
+        raise ValueError("notionPageId obrigatório para manter Notion e app vinculados")
+    request_id = str(cfg.get("requestId", "")).strip()
+    requested_at = str(cfg.get("requestedAt", ""))
+    note = str(cfg.get("note", "")).strip()
+    timestamp = now_iso()
+
+    order_path = f"sap_orders/{order_id}"
+    order_r = get_doc(order_path)
+    if order_r.status_code != 200:
+        raise ValueError(f"ordem SAP {order} não encontrada no app")
+    order_doc = order_r.json()
+    o = decode_fields(order_doc)
+    if str(o.get("line", "")) != line:
+        raise ValueError(f"ordem {order} pertence à L{o.get('line')}, não à L{line}")
+    if o.get("isValveMandatory") is not True:
+        raise ValueError("ordem não está marcada como preventiva mandatória de válvulas")
+
+    assigned = [int(v) for v in (o.get("assignedValves") or [])]
+    if assigned and assigned != valves:
+        raise ValueError(f"faixa informada {valves} difere da programada {assigned}")
+    if o.get("status") == "concluida":
+        old = [int(v) for v in (o.get("executedValves") or [])]
+        if old and old != valves:
+            raise ValueError("ordem já concluída com outra faixa")
+
+    cycle_path = f"maintenance_cycle_state/{line}"
+    cycle_r = get_doc(cycle_path)
+    cycle_doc = cycle_r.json() if cycle_r.status_code == 200 else None
+    if cycle_r.status_code not in (200, 404):
+        cycle_r.raise_for_status()
+    cycle = decode_fields(cycle_doc) if cycle_doc else {}
+    cycle_next = int(cycle.get("nextValve") or valves[0])
+    if not assigned and cycle_next != valves[0]:
+        raise ValueError(f"a faixa deve começar na próxima válvula do ciclo: V{cycle_next}")
+
+    description = str(o.get("description") or "Preventiva mandatória de válvulas").strip()
+    history_paths = []
+    for valve in valves:
+        rid = f"sap-{order_id}-v{valve}"
+        path = f"lines/{line}/valves/{valve}/history/{rid}"
+        existing_r = get_doc(path)
+        existing_doc = existing_r.json() if existing_r.status_code == 200 else None
+        if existing_r.status_code not in (200, 404):
+            existing_r.raise_for_status()
+        desc = f"[{order}] Preventiva mandatória concluída. {description}"
+        if note:
+            desc += f" | {note}"
+        fields = {
+            "id": sv(rid),
+            "timestamp": sv(executed_at),
+            "subset": sv("Geral"),
+            "type": sv("preventiva"),
+            "description": sv(desc),
+            "executante": preserve(existing_doc, "executante", sv("")),
+            "turno": preserve(existing_doc, "turno", sv("")),
+            "status": sv("ok"),
+            "isCritical": bv(False),
+            "source": sv("sap_preventive_order"),
+            "sapOrderId": sv(order),
+            "notionPageId": sv(notion_page_id),
+            "line": sv(line),
+            "valve": sv(str(valve)),
+            "createdAt": preserve(existing_doc, "createdAt", sv(timestamp)),
+            "updatedAt": sv(timestamp),
+            "lastRequestId": sv(request_id),
+        }
+        patch_doc(path, fields).raise_for_status()
+        parent_path = f"lines/{line}/valves/{valve}"
+        parent_r = get_doc(parent_path)
+        parent_doc = parent_r.json() if parent_r.status_code == 200 else None
+        if parent_r.status_code not in (200, 404):
+            parent_r.raise_for_status()
+        patch_doc(parent_path, {
+            "valveNumber": preserve(parent_doc, "valveNumber", iv(valve)),
+        }).raise_for_status()
+        history_paths.append(path)
+
+    order_fields = order_doc.get("fields", {}).copy()
+    order_fields.update({
+        "status": sv("concluida"),
+        "appExecutionStatus": sv("concluida"),
+        "executedAt": sv(executed_at),
+        "executedValves": ints(valves),
+        "notionPageId": sv(notion_page_id),
+        "updatedAt": sv(timestamp),
+        "lastRequestId": sv(request_id),
+    })
+    patch_doc(order_path, order_fields).raise_for_status()
+
+    plan_path = f"maintenance_plans/{order_id}"
+    plan_r = get_doc(plan_path)
+    plan_doc = plan_r.json() if plan_r.status_code == 200 else None
+    if plan_r.status_code not in (200, 404):
+        plan_r.raise_for_status()
+    plan_fields = {
+        "month": preserve(plan_doc, "month", sv(str(o.get("month") or executed_at[:7]))),
+        "line": sv(line),
+        "targetCount": iv(len(valves)),
+        "startValve": iv(valves[0]),
+        "endValve": iv(valves[-1]),
+        "valves": ints(valves),
+        "completedValves": ints(valves),
+        "linkedSapOrderIds": strings([order]),
+        "sapOrderId": sv(order),
+        "status": sv("concluido"),
+        "plannedDate": preserve(plan_doc, "plannedDate", sv(str(o.get("scheduledDate") or ""))),
+        "executedAt": sv(executed_at),
+        "sapBaseDate": preserve(plan_doc, "sapBaseDate", sv(str(o.get("sapBaseDate") or ""))),
+        "source": sv("sap_preventive_order"),
+        "createdAt": preserve(plan_doc, "createdAt", sv(timestamp)),
+        "updatedAt": sv(timestamp),
+        "lastRequestId": sv(request_id),
+    }
+    patch_doc(plan_path, plan_fields).raise_for_status()
+
+    next_valve = 1 if valves[-1] >= MAX_VALVES[line] else valves[-1] + 1
+    cycle_fields = {
+        "line": sv(line),
+        "lastCompletedValve": iv(valves[-1]),
+        "completedThrough": iv(valves[-1]),
+        "completedCount": iv(valves[-1]),
+        "baselineCompletedCount": iv(valves[-1]),
+        "sapCompletedValves": preserve(cycle_doc, "sapCompletedValves", ints([])),
+        "nextValve": iv(next_valve),
+        "cycleMax": iv(MAX_VALVES[line]),
+        "lastPreventiveExecutedAt": sv(executed_at),
+        "nextSuggestedDate": sv(next_date),
+        "lastSapOrderId": sv(order),
+        "source": sv("sap_preventive_order"),
+        "baselineOnly": bv(False),
+        "note": sv(f"Ordem SAP {order} concluída em campo nas válvulas V{valves[0]}–V{valves[-1]}; próxima V{next_valve}."),
+        "createdAt": preserve(cycle_doc, "createdAt", sv(timestamp)),
+        "updatedAt": sv(timestamp),
+        "lastRequestId": sv(request_id),
+    }
+    patch_doc(cycle_path, cycle_fields).raise_for_status()
+
+    candidates = []
+    for doc in list_collection_docs("sap_orders", 500):
+        d = decode_fields(doc)
+        doc_id = doc["name"].split("/")[-1]
+        if doc_id == order_id or str(d.get("line", "")) != line or d.get("isValveMandatory") is not True:
+            continue
+        if str(d.get("status", "")) in ("concluida", "cancelada"):
+            continue
+        candidates.append((doc_id, doc, d))
+    rank = {"programada": 0, "em_execucao": 0, "aguardando": 1, "recebida": 2}
+    candidates.sort(key=lambda x: (rank.get(str(x[2].get("status", "")), 5), str(x[2].get("sapBaseDate") or ""), str(x[2].get("sapOrderNumber") or x[0])))
+
+    next_order = None
+    next_valves = []
+    if candidates:
+        next_id, next_doc, nd = candidates[0]
+        next_order = str(nd.get("sapOrderNumber") or next_id)
+        next_valves = make_sequence(line, next_valve, ORDER_TARGETS[line])
+        nf = next_doc.get("fields", {}).copy()
+        nf.update({
+            "status": sv("programada"),
+            "assignedValves": ints(next_valves),
+            "scheduledDate": sv(next_date),
+            "updatedAt": sv(timestamp),
+            "lastRequestId": sv(request_id),
+        })
+        patch_doc(f"sap_orders/{next_id}", nf).raise_for_status()
+
+        np = f"maintenance_plans/{next_id}"
+        npr = get_doc(np)
+        npdoc = npr.json() if npr.status_code == 200 else None
+        if npr.status_code not in (200, 404):
+            npr.raise_for_status()
+        npfields = {
+            "month": preserve(npdoc, "month", sv(str(nd.get("month") or next_date[:7]))),
+            "line": sv(line),
+            "targetCount": iv(len(next_valves)),
+            "startValve": iv(next_valves[0]),
+            "endValve": iv(next_valves[-1]),
+            "valves": ints(next_valves),
+            "completedValves": preserve(npdoc, "completedValves", ints([])),
+            "linkedSapOrderIds": strings([next_order]),
+            "sapOrderId": sv(next_order),
+            "status": sv("planejado"),
+            "plannedDate": sv(next_date),
+            "sapBaseDate": preserve(npdoc, "sapBaseDate", sv(str(nd.get("sapBaseDate") or ""))),
+            "source": sv("sap_preventive_order"),
+            "createdAt": preserve(npdoc, "createdAt", sv(timestamp)),
+            "updatedAt": sv(timestamp),
+            "lastRequestId": sv(request_id),
+        }
+        patch_doc(np, npfields).raise_for_status()
+
+        for other_id, other_doc, od in candidates[1:]:
+            if str(od.get("status", "")) in ("programada", "em_execucao"):
+                continue
+            of = other_doc.get("fields", {}).copy()
+            of.update({"status": sv("aguardando"), "updatedAt": sv(timestamp)})
+            patch_doc(f"sap_orders/{other_id}", of).raise_for_status()
+
+    oc = decode_fields(get_doc(order_path).json())
+    cc = decode_fields(get_doc(cycle_path).json())
+    if oc.get("status") != "concluida" or [int(v) for v in (oc.get("executedValves") or [])] != valves:
+        raise RuntimeError("releitura não confirmou conclusão da ordem SAP")
+    if int(cc.get("nextValve") or 0) != next_valve or str(cc.get("nextSuggestedDate") or "") != next_date:
+        raise RuntimeError("releitura não confirmou avanço do ciclo preventivo")
+    for path in history_paths:
+        h = decode_fields(get_doc(path).json())
+        if h.get("type") != "preventiva" or h.get("sapOrderId") != order or h.get("notionPageId") != notion_page_id:
+            raise RuntimeError(f"releitura não confirmou histórico {path}")
+    if next_order:
+        nc = decode_fields(get_doc(f"sap_orders/{safe_id(next_order)}").json())
+        if nc.get("status") != "programada" or [int(v) for v in (nc.get("assignedValves") or [])] != next_valves:
+            raise RuntimeError("releitura não confirmou programação da próxima ordem")
+
+    return {
+        "status": "verified",
+        "requestId": request_id,
+        "requestedAt": requested_at,
+        "operation": "preventive_order_complete",
+        "line": line,
+        "sapOrderNumber": order,
+        "executedAt": executed_at,
+        "completedValves": valves,
+        "nextValve": next_valve,
+        "nextSuggestedDate": next_date,
+        "nextSapOrderNumber": next_order,
+        "nextValves": next_valves,
+        "notionPageId": notion_page_id,
+        "verifiedAt": now_iso(),
+        "message": "Ordem preventiva concluída, histórico gravado, ciclo avançado e próxima ordem programada após releitura do Firebase."
+    }
+
+
 def main():
     dispatch_path = sys.argv[1] if len(sys.argv) > 1 else "ops_dispatch.json"
     status_path = sys.argv[2] if len(sys.argv) > 2 else "ops_dispatch_status.json"
@@ -913,6 +1200,8 @@ def main():
             result = apply_preventive_month_progress(cfg)
         elif operation == "preventive_plan_correction":
             result = apply_preventive_plan_correction(cfg)
+        elif operation == "preventive_order_complete":
+            result = apply_preventive_order_complete(cfg)
         elif operation == "sap_order_upsert":
             result = apply_sap_order_upsert(cfg)
         else:
