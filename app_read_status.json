@@ -1,827 +1,228 @@
 {
   "status": "verified",
-  "requestedAt": "2026-12-14T22:05:00.961-03:00",
-  "verifiedAt": "2026-12-15T01:05:12.522309+00:00",
-  "mode": "line",
+  "requestedAt": "2026-12-14T22:10:23.456-03:00",
+  "verifiedAt": "2026-12-15T01:10:35.313350+00:00",
+  "mode": "preventive",
   "line": "512",
-  "valves": [
-    {
-      "docId": "1",
-      "valveNumber": 1,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 14
-    },
-    {
-      "docId": "2",
-      "valveNumber": 2,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "4",
-      "valveNumber": 4,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 3
-    },
-    {
-      "docId": "05",
-      "valveNumber": 5,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 2
-    },
-    {
-      "docId": "5",
-      "valveNumber": 5,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 4
-    },
-    {
-      "docId": "6",
-      "valveNumber": 6,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "7",
-      "valveNumber": 7,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 2
-    },
-    {
-      "docId": "8",
-      "valveNumber": 8,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 3
-    },
-    {
-      "docId": "9",
-      "valveNumber": 9,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 2
-    },
-    {
-      "docId": "10",
-      "valveNumber": 10,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "11",
-      "valveNumber": 11,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "12",
-      "valveNumber": 12,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 5
-    },
-    {
-      "docId": "13",
-      "valveNumber": 13,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 6
-    },
-    {
-      "docId": "14",
-      "valveNumber": 14,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 4
-    },
-    {
-      "docId": "16",
-      "valveNumber": 16,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "18",
-      "valveNumber": 18,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 4
-    },
-    {
-      "docId": "19",
-      "valveNumber": 19,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "20",
-      "valveNumber": 20,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "21",
-      "valveNumber": 21,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 4
-    },
-    {
-      "docId": "22",
-      "valveNumber": 22,
-      "sonda_status": "jumpeada",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "26",
-      "valveNumber": 26,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "27",
-      "valveNumber": 27,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 2
-    },
-    {
-      "docId": "28",
-      "valveNumber": 28,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "29",
-      "valveNumber": 29,
-      "sonda_status": "jumpeada",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "30",
-      "valveNumber": 30,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 4
-    },
-    {
-      "docId": "31",
-      "valveNumber": 31,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "33",
-      "valveNumber": 33,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 2
-    },
-    {
-      "docId": "35",
-      "valveNumber": 35,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "37",
-      "valveNumber": 37,
-      "sonda_status": "jumpeada",
-      "legacyHistoryCount": 3
-    },
-    {
-      "docId": "38",
-      "valveNumber": 38,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "41",
-      "valveNumber": 41,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "42",
-      "valveNumber": 42,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 2
-    },
-    {
-      "docId": "43",
-      "valveNumber": 43,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 2
-    },
-    {
-      "docId": "44",
-      "valveNumber": 44,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "45",
-      "valveNumber": 45,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "46",
-      "valveNumber": 46,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "47",
-      "valveNumber": 47,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "48",
-      "valveNumber": 48,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 2
-    },
-    {
-      "docId": "56",
-      "valveNumber": 56,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "57",
-      "valveNumber": 57,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "58",
-      "valveNumber": 58,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "59",
-      "valveNumber": 59,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 4
-    },
-    {
-      "docId": "60",
-      "valveNumber": 60,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "61",
-      "valveNumber": 61,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "62",
-      "valveNumber": 62,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "63",
-      "valveNumber": 63,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "64",
-      "valveNumber": 64,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "65",
-      "valveNumber": 65,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "66",
-      "valveNumber": 66,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "67",
-      "valveNumber": 67,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 3
-    },
-    {
-      "docId": "68",
-      "valveNumber": 68,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "69",
-      "valveNumber": 69,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "70",
-      "valveNumber": 70,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "71",
-      "valveNumber": 71,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "72",
-      "valveNumber": 72,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 2
-    },
-    {
-      "docId": "73",
-      "valveNumber": 73,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "74",
-      "valveNumber": 74,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "75",
-      "valveNumber": 75,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "76",
-      "valveNumber": 76,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "85",
-      "valveNumber": 85,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 2
-    },
-    {
-      "docId": "86",
-      "valveNumber": 86,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "87",
-      "valveNumber": 87,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "88",
-      "valveNumber": 88,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "89",
-      "valveNumber": 89,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 3
-    },
-    {
-      "docId": "90",
-      "valveNumber": 90,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "91",
-      "valveNumber": 91,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "92",
-      "valveNumber": 92,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 2
-    },
-    {
-      "docId": "97",
-      "valveNumber": 97,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 2
-    },
-    {
-      "docId": "99",
-      "valveNumber": 99,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 3
-    },
-    {
-      "docId": "105",
-      "valveNumber": 105,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "107",
-      "valveNumber": 107,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "108",
-      "valveNumber": 108,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 2
-    },
-    {
-      "docId": "109",
-      "valveNumber": 109,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "110",
-      "valveNumber": 110,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "111",
-      "valveNumber": 111,
-      "sonda_status": "jumpeada",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "112",
-      "valveNumber": 112,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 2
-    },
-    {
-      "docId": "114",
-      "valveNumber": 114,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "118",
-      "valveNumber": 118,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 2
-    },
-    {
-      "docId": "119",
-      "valveNumber": 119,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "121",
-      "valveNumber": 121,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "123",
-      "valveNumber": 123,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 4
-    },
-    {
-      "docId": "124",
-      "valveNumber": 124,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 5
-    },
-    {
-      "docId": "125",
-      "valveNumber": 125,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "130",
-      "valveNumber": 130,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 2
-    },
-    {
-      "docId": "132",
-      "valveNumber": 132,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 5
-    },
-    {
-      "docId": "133",
-      "valveNumber": 133,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "134",
-      "valveNumber": 134,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 4
-    },
-    {
-      "docId": "136",
-      "valveNumber": 136,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 2
-    },
-    {
-      "docId": "137",
-      "valveNumber": 137,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "138",
-      "valveNumber": 138,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "143",
-      "valveNumber": 143,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 3
-    },
-    {
-      "docId": "144",
-      "valveNumber": 144,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "145",
-      "valveNumber": 145,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 6
-    },
-    {
-      "docId": "146",
-      "valveNumber": 146,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "147",
-      "valveNumber": 147,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "148",
-      "valveNumber": 148,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "149",
-      "valveNumber": 149,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 2
-    },
-    {
-      "docId": "152",
-      "valveNumber": 152,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 4
-    },
-    {
-      "docId": "153",
-      "valveNumber": 153,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 2
-    },
-    {
-      "docId": "154",
-      "valveNumber": 154,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "156",
-      "valveNumber": 156,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "157",
-      "valveNumber": 157,
-      "sonda_status": "jumpeada",
-      "legacyHistoryCount": 7
-    },
-    {
-      "docId": "160",
-      "valveNumber": 160,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 5
-    },
-    {
-      "docId": "161",
-      "valveNumber": 161,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "162",
-      "valveNumber": 162,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "166",
-      "valveNumber": 166,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 4
-    },
-    {
-      "docId": "168",
-      "valveNumber": 168,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "169",
-      "valveNumber": 169,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    },
-    {
-      "docId": "170",
-      "valveNumber": 170,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 4
-    },
-    {
-      "docId": "173",
-      "valveNumber": 173,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 2
-    },
-    {
-      "docId": "174",
-      "valveNumber": 174,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 1
-    },
-    {
-      "docId": "175",
-      "valveNumber": 175,
-      "sonda_status": "ok",
-      "legacyHistoryCount": 0
-    }
-  ],
-  "opportunities": [
-    {
-      "valvula": 4,
-      "texto": "Trocar tucho V8 na próxima oportunidade de linha parada. Individual de enchimento foi elevado com a linha rodando por mal cheia.",
-      "nome": "PCM",
-      "turno": "A definir",
-      "updatedAt": "2026-12-12T16:55:55.020966+00:00",
-      "subset": "Tucho",
-      "requestId": "pcm-l512-v4-tucho-20261212",
-      "status": "aberta",
-      "createdAt": "2026-12-12T16:55:55.020940+00:00",
-      "notionPageId": "434c5fcf-62b4-81da-ba26-e6bebfecbfe2",
-      "source": "chatgpt_pcm_dispatch",
-      "categoria": "PCM",
-      "linha": "512",
-      "id": "pcm-L512-V4-tucho-v8"
-    },
-    {
-      "valvula": 31,
-      "categoria": "PCM",
-      "turno": "A definir",
-      "texto": "Individual de enchimento alterado para compensar falha; investigar causa e normalizar parâmetro.",
-      "nome": "PCM",
-      "source": "chatgpt_pcm_dispatch",
-      "requestId": "pcm-l512-20260827-1447",
-      "updatedAt": "2026-08-27T17:51:22.114010+00:00",
-      "linha": "512",
-      "status": "aberta",
-      "subset": "Enchimento",
-      "notionPageId": "3c9c5fcf-62b4-813d-8d10-c06f168bda28",
-      "createdAt": "2026-08-27T17:51:22.113992+00:00",
-      "id": "pcm-L512-V31-individual-enchimento"
-    },
-    {
-      "subset": "Enchimento",
-      "updatedAt": "2026-08-27T17:51:24.489400+00:00",
-      "status": "aberta",
-      "requestId": "pcm-l512-20260827-1447",
-      "linha": "512",
-      "valvula": 59,
-      "createdAt": "2026-08-27T17:51:24.489381+00:00",
-      "nome": "PCM",
-      "source": "chatgpt_pcm_dispatch",
-      "texto": "Individual de enchimento alterado para compensar falha; investigar causa e normalizar parâmetro.",
-      "categoria": "PCM",
-      "turno": "A definir",
-      "notionPageId": "3c9c5fcf-62b4-81df-98a1-d9298a8e98d7",
-      "id": "pcm-L512-V59-individual-enchimento"
-    },
-    {
-      "categoria": "PCM",
-      "source": "chatgpt_pcm_dispatch",
-      "valvula": 83,
-      "texto": "Individual de enchimento alterado para compensar falha; investigar causa e normalizar parâmetro.",
-      "turno": "A definir",
-      "notionPageId": "3c9c5fcf-62b4-8183-8cd1-ec544fc188e2",
-      "subset": "Enchimento",
-      "status": "aberta",
-      "nome": "PCM",
-      "linha": "512",
-      "createdAt": "2026-08-27T17:51:26.809203+00:00",
-      "requestId": "pcm-l512-20260827-1447",
-      "updatedAt": "2026-08-27T17:51:26.809225+00:00",
-      "id": "pcm-L512-V83-individual-enchimento"
-    },
-    {
-      "notionPageId": "3c9c5fcf-62b4-81d7-9f4e-ee9a87539cf8",
-      "subset": "Enchimento",
-      "texto": "Individual de enchimento alterado para compensar falha; investigar causa e normalizar parâmetro.",
-      "categoria": "PCM",
-      "status": "aberta",
-      "valvula": 84,
-      "turno": "A definir",
-      "requestId": "pcm-l512-20260827-1447",
-      "updatedAt": "2026-08-27T17:51:28.524830+00:00",
-      "linha": "512",
-      "nome": "PCM",
-      "createdAt": "2026-08-27T17:51:28.524813+00:00",
-      "source": "chatgpt_pcm_dispatch",
-      "id": "pcm-L512-V84-individual-enchimento"
-    },
-    {
-      "nome": "PCM",
-      "source": "chatgpt_pcm_dispatch",
-      "categoria": "PCM",
-      "linha": "512",
-      "updatedAt": "2026-08-27T17:51:29.713753+00:00",
-      "requestId": "pcm-l512-20260827-1447",
-      "texto": "Individual de enchimento alterado para compensar falha; investigar causa e normalizar parâmetro.",
-      "turno": "A definir",
-      "subset": "Enchimento",
-      "status": "aberta",
-      "valvula": 154,
-      "notionPageId": "3c9c5fcf-62b4-81ca-851f-d310bac044b8",
-      "createdAt": "2026-08-27T17:51:29.713735+00:00",
-      "id": "pcm-L512-V154-individual-enchimento"
-    },
-    {
-      "texto": "Válvula jumpeada; necessário parar a linha para analisar a causa e normalizar.",
-      "notionPageId": "3c9c5fcf-62b4-81d2-9732-f7df307e2a42",
-      "valvula": 157,
-      "nome": "PCM",
-      "turno": "A definir",
-      "source": "chatgpt_pcm_dispatch",
-      "categoria": "PCM",
-      "requestId": "pcm-l512-20260827-1447",
-      "updatedAt": "2026-08-27T17:51:20.909038+00:00",
-      "createdAt": "2026-08-27T17:51:20.909006+00:00",
-      "subset": "SONDA",
-      "linha": "512",
-      "status": "aberta",
-      "id": "pcm-L512-V157-sonda-jumper"
-    },
-    {
-      "createdAt": "2026-08-27T17:51:31.373109+00:00",
-      "subset": "Enchimento",
-      "status": "aberta",
-      "linha": "512",
-      "valvula": 160,
-      "updatedAt": "2026-08-27T17:51:31.373129+00:00",
-      "requestId": "pcm-l512-20260827-1447",
-      "nome": "PCM",
-      "notionPageId": "3c9c5fcf-62b4-81a9-bc9c-cc7dd0310f29",
-      "source": "chatgpt_pcm_dispatch",
-      "categoria": "PCM",
-      "texto": "Individual de enchimento alterado para compensar falha; investigar causa e normalizar parâmetro.",
-      "turno": "A definir",
-      "id": "pcm-L512-V160-individual-enchimento"
-    },
-    {
-      "updatedAt": "2026-08-27T17:51:32.443300+00:00",
-      "requestId": "pcm-l512-20260827-1447",
-      "status": "aberta",
-      "subset": "Enchimento",
-      "linha": "512",
-      "notionPageId": "3c9c5fcf-62b4-813d-a138-fadfa0f6a06c",
-      "createdAt": "2026-08-27T17:51:32.443282+00:00",
-      "valvula": 165,
-      "turno": "A definir",
-      "source": "chatgpt_pcm_dispatch",
-      "texto": "Individual de enchimento alterado para compensar falha; investigar causa e normalizar parâmetro.",
-      "nome": "PCM",
-      "categoria": "PCM",
-      "id": "pcm-L512-V165-individual-enchimento"
+  "cycle": {
+    "lastCompletedValve": 82,
+    "cycleMax": 175,
+    "line": "512",
+    "lastRequestId": "pcm-512-correction-20261212-v76-v89",
+    "baselineOnly": true,
+    "source": "chatgpt_field_correction",
+    "baselineCompletedCount": 82,
+    "nextValve": 83,
+    "completedThrough": 82,
+    "updatedAt": "2026-12-12T14:19:58.045943+00:00",
+    "note": "Preventiva concluída até V82; próxima preventiva será V83–V89. V89 citada em 12/12/2026 é corretiva separada e não conta como preventiva.",
+    "sapCompletedValves": [],
+    "completedCount": 82,
+    "createdAt": "2026-12-04T18:47:21.255409+00:00"
+  },
+  "plans": [
+    {
+      "createdAt": "2026-12-12T14:19:58.045943+00:00",
+      "valves": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89
+      ],
+      "month": "A definir",
+      "endValve": 89,
+      "previousCompletedThrough": 82,
+      "completedValves": [],
+      "line": "512",
+      "startValve": 83,
+      "source": "chatgpt_field_correction",
+      "lastRequestId": "pcm-512-correction-20261212-v76-v89",
+      "updatedAt": "2026-12-12T14:19:58.045943+00:00",
+      "linkedSapOrderIds": [],
+      "targetCount": 7,
+      "completionBlocks": [],
+      "status": "planejado",
+      "plannedDate": "A definir",
+      "note": "Próximo bloco preventivo confirmado: V83–V89. Mês e data ainda não informados.",
+      "id": "next-512"
+    },
+    {
+      "plannedDate": "A definir",
+      "startValve": 76,
+      "linkedSapOrderIds": [],
+      "lastRequestId": "pcm-512-correction-20261212-v76-v89",
+      "targetCount": 7,
+      "previousCompletedThrough": 75,
+      "month": "2026-12",
+      "status": "concluido",
+      "note": "Correção confirmada em 12/12/2026: em dezembro foram realizadas somente V76–V82.",
+      "completedValves": [
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "endValve": 82,
+      "createdAt": "2026-12-11T20:18:22.107408+00:00",
+      "valves": [
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "completionBlocks": [
+        "V76–V82"
+      ],
+      "source": "chatgpt_field_correction",
+      "updatedAt": "2026-12-12T14:19:58.045943+00:00",
+      "line": "512",
+      "id": "2026-12-512"
+    },
+    {
+      "status": "concluido",
+      "completedValves": [
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "line": "512",
+      "startValve": 63,
+      "lastRequestId": "pcm-512-history-oct-nov-20261204",
+      "endValve": 75,
+      "completionBlocks": [
+        "V63–V75"
+      ],
+      "linkedSapOrderIds": [],
+      "month": "2026-11",
+      "createdAt": "2026-12-04T18:52:52.316732+00:00",
+      "note": "Bloco preventivo confirmado em campo no mês: V63–V75. Dia exato não informado.",
+      "source": "chatgpt_field_history",
+      "plannedDate": "",
+      "valves": [
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "updatedAt": "2026-12-04T18:52:52.316732+00:00",
+      "previousCompletedThrough": 62,
+      "targetCount": 13,
+      "id": "2026-11-512"
+    },
+    {
+      "lastRequestId": "pcm-512-history-oct-nov-20261204",
+      "source": "chatgpt_field_history",
+      "month": "2026-10",
+      "updatedAt": "2026-12-04T18:52:52.316732+00:00",
+      "note": "Dois blocos preventivos confirmados em campo no mês: V49–V55 e V56–V62. Dia exato não informado.",
+      "createdAt": "2026-12-04T18:52:52.316732+00:00",
+      "previousCompletedThrough": 48,
+      "valves": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62
+      ],
+      "completionBlocks": [
+        "V49–V55",
+        "V56–V62"
+      ],
+      "startValve": 49,
+      "plannedDate": "",
+      "status": "concluido",
+      "linkedSapOrderIds": [],
+      "line": "512",
+      "targetCount": 14,
+      "endValve": 62,
+      "completedValves": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62
+      ],
+      "id": "2026-10-512"
+    },
+    {
+      "valves": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "month": "2026-08",
+      "endValve": 48,
+      "linkedSapOrderIds": [],
+      "source": "chatgpt_dispatch",
+      "startValve": 42,
+      "plannedDate": "2026-08-24",
+      "previousCompletedThrough": 41,
+      "completedValves": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "createdAt": "2026-08-22T21:10:05.075345+00:00",
+      "updatedAt": "2026-12-04T18:47:21.255409+00:00",
+      "targetCount": 7,
+      "status": "concluido",
+      "lastRequestId": "pcm-512-catchup-v75-20261204",
+      "line": "512",
+      "id": "2026-08-512"
     }
   ],
   "message": "Estado do app/Firebase relido em modo somente consulta."
