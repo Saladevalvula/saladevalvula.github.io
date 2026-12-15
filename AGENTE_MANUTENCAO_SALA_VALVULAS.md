@@ -496,6 +496,19 @@ Preservar PageId existente sempre que possível.
 Não criar duplicatas para “corrigir” uma informação.
 Não considerar commit do GitHub como prova final de gravação no Firebase.
 
+## Agente Ariel — boletim e PCM
+
+Para a agente Ariel, usar também:
+`PROTOCOLO_ARIEL_BOLETIM_PCM.md`
+
+Esse protocolo define:
+- como transformar atuações do boletim/hora a hora em registros reais;
+- como separar atuação registrada de mera observação operacional;
+- como registrar corretivas e preventivas em Notion + app/Firebase;
+- como entender a fila de ordens preventivas do IW38;
+- como usar CONF + Fim real para concluir automaticamente somente a ordem já programada;
+- como reconciliar a baixa automática do app com o Notion via `preventive_notion_sync_queue`.
+
 ## Regra para agentes futuros
 
 Antes de registrar qualquer manutenção, leia este arquivo e os scripts atuais do dispatcher correspondente.
