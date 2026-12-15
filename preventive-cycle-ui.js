@@ -72,7 +72,8 @@
   }
 
   function plannedHtml(line) {
-    const p = currentPlans[line];
+    const plans = currentPlans[line] || [];
+    const p = Array.isArray(plans) ? (plans.find(x => ['em_andamento','planejado','programado'].includes(x.status)) || plans[0]) : plans;
     const valves = Array.isArray(p?.valves) ? p.valves.map(Number).filter(Number.isFinite) : [];
     if (!p || !valves.length) return '';
     const date = formatDate(p.plannedDate);
@@ -135,8 +136,14 @@
     snap.forEach(doc => {
       const d = { id: doc.id, ...doc.data() };
       const line = String(d.line || '');
-      if (d.month === month && ['512', '513', '514'].includes(line)) currentPlans[line] = d;
+      if (!['512', '513', '514'].includes(line)) return;
+      if (d.month !== month && ['concluido', 'cancelado'].includes(d.status)) return;
+      (currentPlans[line] ||= []).push(d);
     });
+    Object.keys(currentPlans).forEach(line => currentPlans[line].sort((a,b) => {
+      const rank = s => ({em_andamento:0,planejado:1,programado:1,concluido:9})[s] ?? 5;
+      return rank(a.status)-rank(b.status) || String(a.plannedDate||'').localeCompare(String(b.plannedDate||''));
+    }));
     if (state.mode === 'orders') render(false);
   }, err => console.warn('maintenance_plans listener', err));
 })();
