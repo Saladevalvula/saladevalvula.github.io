@@ -44,6 +44,11 @@
     return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
   }
   function toIsoFromLocal(v) { return v ? new Date(v).toISOString() : isoNow(); }
+  function localDateValue(value) {
+    const raw=String(value||'');
+    const m=raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? new Date(Number(m[1]),Number(m[2])-1,Number(m[3])) : new Date(value);
+  }
   function currency(v) { return Number(v || 0).toLocaleString('pt-BR', { style:'currency', currency:'BRL' }); }
   function monthKey(d = new Date()) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; }
   function monthLabel(key) {
@@ -305,7 +310,7 @@
         res.push({id:h.id,timestamp:h.timestamp,line:'Placas',valve:plateName,type:'placa_move',subset:'Estoque',description,isPlaca:true});
       }));
     }
-    res.sort((a,b)=>f.sort==='oldest'?new Date(a.timestamp)-new Date(b.timestamp):f.sort==='valve'?Number(a.valve)-Number(b.valve):new Date(b.timestamp)-new Date(a.timestamp));
+    res.sort((a,b)=>f.sort==='oldest'?localDateValue(a.timestamp)-localDateValue(b.timestamp):f.sort==='valve'?Number(a.valve)-Number(b.valve):localDateValue(b.timestamp)-localDateValue(a.timestamp));
     return res;
   };
 
@@ -355,7 +360,7 @@
     if(!res.length){el.innerHTML='<div class="cmms-empty col-span-full"><i data-lucide="search-x" class="w-8 h-8 mx-auto mb-2"></i>Nenhum registro com estes filtros.</div>';lucide.createIcons();return;}
     el.innerHTML=res.map(r=>{
       if(r.isOp)return `<div class="cmms-order-card border-yellow-500/20"><div class="flex justify-between"><strong>L${esc(r.line)}/V${esc(r.valve)}</strong><span class="cmms-badge warn">OS aberta</span></div><p class="text-sm text-gray-300 mt-2">${esc(r.description)}</p></div>`;
-      const d=new Date(r.timestamp), isSonda=r.subset==='SONDA', isFalha=r.type==='falha_geral';
+      const d=localDateValue(r.timestamp), isSonda=r.subset==='SONDA', isFalha=r.type==='falha_geral';
       return `<div class="cmms-order-card ${r.isCritical?'border-red-500/60':''}">
         <div class="flex justify-between gap-2"><div><strong class="font-mono text-primary">L${esc(r.line)}/${String(r.valve)==='GERAL'?'GERAL':'V'+esc(r.valve)}</strong><div class="text-[11px] text-gray-500 mt-1">${d.toLocaleDateString('pt-BR')} ${d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</div></div>
         <div class="flex gap-2"><button onclick="openHistoryEdit('${esc(r.historyPath)}')" class="text-blue-400" title="Editar"><i data-lucide="pencil" class="w-4 h-4"></i></button><button onclick="askDel('${esc(r.line)}','${esc(r.valve)}','${esc(r.historyDocId||r.id)}')" class="text-red-500" title="Excluir"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div></div>
@@ -387,7 +392,7 @@
 
   exportData = async function(fmt){
     if(!historyV2Ready) return legacyExportData(fmt);
-    const data=getFilteredData().filter(r=>!r.isOp).map(r=>({Data:new Date(r.timestamp).toLocaleString('pt-BR'),Local:'L'+r.line,'Válvula':r.valve,Tipo:r.type,Item:r.subset||'Geral',Descrição:r.description,Responsável:r.executante||'',Turno:r.turno||'',OrdemSAP:r.sapOrderId||''}));
+    const data=getFilteredData().filter(r=>!r.isOp).map(r=>({Data:localDateValue(r.timestamp).toLocaleString('pt-BR'),Local:'L'+r.line,'Válvula':r.valve,Tipo:r.type,Item:r.subset||'Geral',Descrição:r.description,Responsável:r.executante||'',Turno:r.turno||'',OrdemSAP:r.sapOrderId||''}));
     if(!data.length)return showToast('Sem dados para exportar.','error');
     if(fmt==='excel'){const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(data),'Histórico');XLSX.writeFile(wb,`Historico_${monthKey()}.xlsx`);}
     else{const doc=new window.jspdf.jsPDF({orientation:'landscape'});doc.text('Sala de Válvulas - Histórico',14,14);doc.autoTable({startY:20,head:[Object.keys(data[0])],body:data.map(Object.values),styles:{fontSize:7}});doc.save(`Historico_${monthKey()}.pdf`);}
