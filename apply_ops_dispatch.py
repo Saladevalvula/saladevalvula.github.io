@@ -1002,6 +1002,7 @@ def apply_preventive_order_complete(cfg):
             "source": sv("sap_preventive_order"),
             "sapOrderId": sv(order),
             "notionPageId": sv(notion_page_id),
+            "notionSyncPending": bv(False),
             "line": sv(line),
             "valve": sv(str(valve)),
             "createdAt": preserve(existing_doc, "createdAt", sv(timestamp)),
@@ -1026,6 +1027,7 @@ def apply_preventive_order_complete(cfg):
         "executedAt": sv(executed_at),
         "executedValves": ints(valves),
         "notionPageId": sv(notion_page_id),
+        "notionSyncPending": bv(False),
         "updatedAt": sv(timestamp),
         "lastRequestId": sv(request_id),
     })
@@ -1049,6 +1051,7 @@ def apply_preventive_order_complete(cfg):
         "status": sv("concluido"),
         "plannedDate": preserve(plan_doc, "plannedDate", sv(str(o.get("scheduledDate") or ""))),
         "executedAt": sv(executed_at),
+        "notionSyncPending": bv(False),
         "sapBaseDate": preserve(plan_doc, "sapBaseDate", sv(str(o.get("sapBaseDate") or ""))),
         "source": sv("sap_preventive_order"),
         "createdAt": preserve(plan_doc, "createdAt", sv(timestamp)),
@@ -1139,6 +1142,22 @@ def apply_preventive_order_complete(cfg):
             of.update({"status": sv("aguardando"), "updatedAt": sv(timestamp)})
             patch_doc(f"sap_orders/{other_id}", of).raise_for_status()
 
+    queue_path = f"preventive_notion_sync_queue/{order_id}"
+    qr = get_doc(queue_path)
+    if qr.status_code == 200:
+        qdoc = qr.json()
+        qfields = qdoc.get("fields", {}).copy()
+        qfields.update({
+            "status": sv("sincronizado"),
+            "notionPageId": sv(notion_page_id),
+            "syncedAt": sv(timestamp),
+            "updatedAt": sv(timestamp),
+            "lastRequestId": sv(request_id),
+        })
+        patch_doc(queue_path, qfields).raise_for_status()
+    elif qr.status_code != 404:
+        qr.raise_for_status()
+
     oc = decode_fields(get_doc(order_path).json())
     cc = decode_fields(get_doc(cycle_path).json())
     if oc.get("status") != "concluida" or [int(v) for v in (oc.get("executedValves") or [])] != valves:
@@ -1168,6 +1187,7 @@ def apply_preventive_order_complete(cfg):
         "nextSapOrderNumber": next_order,
         "nextValves": next_valves,
         "notionPageId": notion_page_id,
+        "notionSyncPending": False,
         "verifiedAt": now_iso(),
         "message": "Ordem preventiva concluída, histórico gravado, ciclo avançado e próxima ordem programada após releitura do Firebase."
     }
