@@ -1,65 +1,35 @@
 {
   "status": "verified",
-  "requestedAt": "2026-12-12T13:55:00-03:00",
-  "verifiedAt": "2026-12-12T16:54:47.353907+00:00",
+  "requestedAt": "2026-12-15T00:33:04.511Z",
+  "verifiedAt": "2026-12-15T00:33:17.895896+00:00",
   "items": [
     {
-      "pageId": "434c5fcf-62b4-811a-8892-d9e9c988c452",
+      "pageId": "435c5fcf-62b4-8129-beb3-e38796817346",
       "status": "verified",
-      "line": "512",
-      "valve": "2",
+      "line": "513",
+      "valve": "27",
       "records": [
         {
-          "recordId": "notion-5fbedbda32e2e592ad93",
-          "subset": "V8",
+          "recordId": "notion-5e45fa3fc447faa43cf7",
+          "subset": "V7",
           "type": "corretiva",
           "status": "ok",
-          "notionPageId": "434c5fcf-62b4-811a-8892-d9e9c988c452"
+          "notionPageId": "435c5fcf-62b4-8129-beb3-e38796817346"
         }
       ]
     },
     {
-      "pageId": "434c5fcf-62b4-814d-878c-c930f6f03725",
+      "pageId": "435c5fcf-62b4-818e-bd7d-c06bfa9c625d",
       "status": "verified",
-      "line": "512",
-      "valve": "26",
+      "line": "513",
+      "valve": "28",
       "records": [
         {
-          "recordId": "notion-125d7cfbdd7fd3fa2070",
-          "subset": "V8",
+          "recordId": "notion-e3aff0c2e50111dd3d8a",
+          "subset": "V3",
           "type": "corretiva",
           "status": "ok",
-          "notionPageId": "434c5fcf-62b4-814d-878c-c930f6f03725"
-        }
-      ]
-    },
-    {
-      "pageId": "434c5fcf-62b4-81b8-b000-d843448226d1",
-      "status": "verified",
-      "line": "512",
-      "valve": "89",
-      "records": [
-        {
-          "recordId": "notion-dd2673786e5997fb1337",
-          "subset": "V8",
-          "type": "corretiva",
-          "status": "ok",
-          "notionPageId": "434c5fcf-62b4-81b8-b000-d843448226d1"
-        }
-      ]
-    },
-    {
-      "pageId": "434c5fcf-62b4-8176-b64c-c0e60bd98c75",
-      "status": "verified",
-      "line": "512",
-      "valve": "114",
-      "records": [
-        {
-          "recordId": "notion-947098bbcc178e88ddbf",
-          "subset": "V8",
-          "type": "corretiva",
-          "status": "ok",
-          "notionPageId": "434c5fcf-62b4-8176-b64c-c0e60bd98c75"
+          "notionPageId": "435c5fcf-62b4-818e-bd7d-c06bfa9c625d"
         }
       ]
     }
