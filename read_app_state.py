@@ -4,7 +4,7 @@
 Modos:
 - valve: lê uma válvula, incluindo documento pai, histórico V2, histórico legado e oportunidades.
 - opportunities: lista oportunidades abertas, com filtros opcionais de linha/válvula.
-- preventive: lê ciclo e planos preventivos de uma linha.
+- preventive: lê ciclo, planos preventivos e ordens SAP mandatórias de uma linha.
 - line: resumo dos documentos-pai de uma linha e oportunidades abertas.
 
 Este script NÃO faz PATCH/POST/DELETE no Firebase.
@@ -167,7 +167,18 @@ def read_preventive(cfg):
             f["id"] = d["name"].split("/")[-1]
             plans.append(f)
     plans.sort(key=lambda x: (str(x.get("month", "")), str(x.get("plannedDate", ""))), reverse=True)
-    return {"mode": "preventive", "line": line, "cycle": cycle, "plans": plans}
+
+    sap_orders = []
+    for d in list_collection("sap_orders", 500):
+        f = fields(d)
+        if str(f.get("line", "")) != line or f.get("isValveMandatory") is not True:
+            continue
+        f["id"] = d["name"].split("/")[-1]
+        sap_orders.append(f)
+    rank = {"em_execucao": 0, "programada": 1, "aguardando": 2, "recebida": 3, "concluida": 9, "cancelada": 10}
+    sap_orders.sort(key=lambda x: (rank.get(str(x.get("status", "")), 5), str(x.get("scheduledDate") or x.get("sapBaseDate") or ""), str(x.get("sapOrderNumber") or x.get("id") or "")))
+
+    return {"mode": "preventive", "line": line, "cycle": cycle, "plans": plans, "sapOrders": sap_orders}
 
 
 def read_line(cfg):
