@@ -178,7 +178,16 @@ def read_preventive(cfg):
     rank = {"em_execucao": 0, "programada": 1, "aguardando": 2, "recebida": 3, "concluida": 9, "cancelada": 10}
     sap_orders.sort(key=lambda x: (rank.get(str(x.get("status", "")), 5), str(x.get("scheduledDate") or x.get("sapBaseDate") or ""), str(x.get("sapOrderNumber") or x.get("id") or "")))
 
-    return {"mode": "preventive", "line": line, "cycle": cycle, "plans": plans, "sapOrders": sap_orders}
+    notion_sync = []
+    for d in list_collection("preventive_notion_sync_queue", 500):
+        f = fields(d)
+        if str(f.get("line", "")) != line:
+            continue
+        f["id"] = d["name"].split("/")[-1]
+        notion_sync.append(f)
+    notion_sync.sort(key=lambda x: (0 if str(x.get("status", "")) == "pendente" else 1, str(x.get("executedAt", ""))), reverse=False)
+
+    return {"mode": "preventive", "line": line, "cycle": cycle, "plans": plans, "sapOrders": sap_orders, "notionSyncQueue": notion_sync}
 
 
 def read_line(cfg):
