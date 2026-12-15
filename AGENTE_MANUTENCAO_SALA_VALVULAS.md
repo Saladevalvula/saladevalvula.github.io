@@ -368,6 +368,103 @@ Interpretação:
 - V2: corretiva, componentes V8 + Membrana, acionamento trocado e membrana novo fornecedor instalada.
 - V4: atuação realizada com aumento do individual; status pendente; criar oportunidade para troca futura do tucho.
 
+## IW38 e ordens preventivas mandatórias
+
+Regra confirmada pelo usuário:
+- 1 ordem SAP mandatória de válvulas = 1 preventiva física;
+- o usuário faz a baixa/confirmação no SAP; o app NÃO executa a baixa no SAP;
+- o app controla a programação, a faixa executada, a conclusão e o histórico;
+- a periodicidade operacional é quinzenal, mas a data pode mudar;
+- depois de uma execução real, a próxima previsão é a data executada + 15 dias.
+
+Tamanho padrão por ordem:
+- L512: 7 válvulas;
+- L513: 7 válvulas;
+- L514: 5 válvulas.
+
+O app possui o importador `iw38-preventive.js`, acessível em **Ordens & Preventivas → IMPORTAR IW38**.
+
+Planos SAP reconhecidos atualmente como preventivas mandatórias de válvulas:
+- `JCOAY027-003` → L512;
+- `JCOAY048-003` → L512;
+- `JCOAY048-004` → L513;
+- `JCOAR040-002` → L514;
+- `JCOAR016-005` → L514;
+- `JCERU002-041` → L514.
+
+Não classificar automaticamente inspeções como `QA-0-97 Insp. Válv enchimento` como troca mandatória, salvo nova confirmação do usuário.
+
+Na importação:
+- o número da ordem SAP é a chave estável e evita duplicidade;
+- guardar `sapBaseDate` do IW38;
+- guardar `sapSystemStatus`;
+- guardar `sapActualEndDate` quando houver;
+- `sapConfirmed=true` quando o IW38 trouxer `CONF` e/ou `Fim real`;
+- confirmação no SAP é informação separada da execução física registrada no app;
+- somente uma ordem por linha deve ficar `programada`;
+- as demais ficam `aguardando`;
+- a ordem ativa recebe a faixa a partir de `maintenance_cycle_state.nextValve`.
+
+Estados esperados das ordens no app:
+- `recebida`;
+- `aguardando`;
+- `programada`;
+- `em_execucao` quando aplicável;
+- `concluida`;
+- `cancelada` quando aplicável.
+
+Para concluir uma ordem depois que o usuário informar que realizou a preventiva, usar a operação:
+`preventive_order_complete` em `ops_dispatch.json`.
+
+Payload mínimo:
+
+```json
+{
+  "enabled": true,
+  "requestId": "novo-id",
+  "requestedAt": "AAAA-MM-DDTHH:MM:SS-03:00",
+  "operation": "preventive_order_complete",
+  "line": "512",
+  "sapOrderNumber": "10000...",
+  "valves": [83, 84, 85, 86, 87, 88, 89],
+  "executedAt": "AAAA-MM-DD",
+  "notionPageId": "page-id-do-registro-preventivo",
+  "note": "opcional"
+}
+```
+
+Antes do dispatch:
+1. conferir a ordem ativa e a faixa no leitor `mode: preventive`;
+2. criar/atualizar o registro correspondente no Notion;
+3. usar o PageId real no payload.
+
+A operação:
+- valida que a faixa corresponde à ordem programada;
+- grava histórico V2 preventivo em cada válvula da faixa;
+- vincula `sapOrderId` e `notionPageId`;
+- marca a ordem atual como `concluida`;
+- fecha o plano daquela ordem;
+- avança `maintenance_cycle_state.nextValve`;
+- grava `lastPreventiveExecutedAt`;
+- calcula `nextSuggestedDate = executedAt + 15 dias`;
+- promove a próxima ordem da mesma linha para `programada`;
+- atribui a nova faixa sequencial;
+- relê os documentos antes de retornar `verified`.
+
+O leitor `mode: preventive` retorna também `sapOrders` da linha. Usar esse retorno para confirmar:
+- ordem ativa;
+- faixa atribuída;
+- ordens aguardando;
+- ordens concluídas;
+- `sapConfirmed` e `sapActualEndDate` vindos do IW38.
+
+Datas-base iniciais usadas para começar o novo controle, a partir das últimas datas reais disponíveis:
+- L512: próxima referência 27/12/2026;
+- L513: próxima referência 16/12/2026;
+- L514: próxima referência 25/12/2026.
+
+Depois da primeira execução real registrada pelo novo fluxo, a data real prevalece e a próxima previsão passa a ser +15 dias.
+
 ## Regra de segurança de dados
 
 Nunca apagar ou substituir registros sem confirmar que se trata de correção do mesmo fato.
