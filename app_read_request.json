@@ -1,5 +1,5 @@
 {
-  "enabled": true,
+  "enabled": false,
   "requestedAt": "2026-12-14T22:55:00-03:00",
   "mode": "preventive",
   "line": "512"
