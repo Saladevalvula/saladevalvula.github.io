@@ -1,77 +1,29 @@
 {
   "status": "verified",
-  "requestedAt": "2026-12-15T00:59:44.101Z",
-  "verifiedAt": "2026-12-15T01:00:27.707015+00:00",
-  "count": 6,
+  "requestedAt": "2026-12-16T03:06:52.960Z",
+  "verifiedAt": "2026-12-16T03:07:15.552465+00:00",
+  "count": 2,
   "items": [
     {
-      "pageId": "437c5fcf-62b4-812c-9d33-ea1b75d87e38",
-      "line": "512",
-      "valve": "22",
+      "pageId": "438c5fcf-62b4-81ab-9043-ef67baaa325c",
+      "line": "513",
+      "valve": "5",
       "records": [
         {
-          "subset": "SONDA",
-          "type": "inspecao",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "pageId": "437c5fcf-62b4-815b-b74f-ea6b19063388",
-      "line": "512",
-      "valve": "29",
-      "records": [
-        {
-          "subset": "SONDA",
-          "type": "inspecao",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "pageId": "437c5fcf-62b4-817a-8238-c4c318c0a5b3",
-      "line": "512",
-      "valve": "37",
-      "records": [
-        {
-          "subset": "SONDA",
-          "type": "inspecao",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "pageId": "437c5fcf-62b4-815c-b683-e5c5b3962d28",
-      "line": "512",
-      "valve": "74",
-      "records": [
-        {
-          "subset": "SONDA",
+          "subset": "V4",
           "type": "corretiva",
           "count": 1
         }
       ]
     },
     {
-      "pageId": "437c5fcf-62b4-8187-8ebe-eb9402246826",
-      "line": "512",
-      "valve": "111",
+      "pageId": "438c5fcf-62b4-81ff-b670-d76eab55157b",
+      "line": "513",
+      "valve": "84",
       "records": [
         {
-          "subset": "SONDA",
-          "type": "inspecao",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "pageId": "437c5fcf-62b4-813f-aeae-c0070acda7c6",
-      "line": "512",
-      "valve": "157",
-      "records": [
-        {
-          "subset": "SONDA",
-          "type": "inspecao",
+          "subset": "V3",
+          "type": "corretiva",
           "count": 1
         }
       ]
