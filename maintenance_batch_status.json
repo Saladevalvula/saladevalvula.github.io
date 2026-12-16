@@ -1,25 +1,25 @@
 {
   "status": "verified",
-  "requestedAt": "2026-12-16T03:06:52.960Z",
-  "verifiedAt": "2026-12-16T03:07:15.552465+00:00",
+  "requestedAt": "2026-12-16T09:17:47.911Z",
+  "verifiedAt": "2026-12-16T09:18:12.173485+00:00",
   "count": 2,
   "items": [
     {
-      "pageId": "438c5fcf-62b4-81ab-9043-ef67baaa325c",
+      "pageId": "438c5fcf-62b4-813e-a382-c550bb4b2536",
       "line": "513",
-      "valve": "5",
+      "valve": "90",
       "records": [
         {
-          "subset": "V4",
+          "subset": "SONDA",
           "type": "corretiva",
           "count": 1
         }
       ]
     },
     {
-      "pageId": "438c5fcf-62b4-81ff-b670-d76eab55157b",
+      "pageId": "438c5fcf-62b4-812f-a93b-e6537a5066fa",
       "line": "513",
-      "valve": "84",
+      "valve": "7",
       "records": [
         {
           "subset": "V3",
