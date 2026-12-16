@@ -1,8 +1,5 @@
 {
-  "enabled": true,
+  "enabled": false,
   "requestedAt": "2026-12-16T09:17:47.911Z",
-  "pageIds": [
-    "438c5fcf-62b4-813e-a382-c550bb4b2536",
-    "438c5fcf-62b4-812f-a93b-e6537a5066fa"
-  ]
+  "pageIds": []
 }
