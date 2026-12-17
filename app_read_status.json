@@ -1,53 +1,695 @@
 {
   "status": "verified",
-  "requestedAt": "2026-12-14T23:00:52.802-03:00",
-  "verifiedAt": "2026-12-15T02:01:06.775674+00:00",
-  "mode": "preventive",
+  "requestedAt": "2026-12-17T15:49:14.452-03:00",
+  "verifiedAt": "2026-12-17T18:49:28.067767+00:00",
+  "mode": "line",
   "line": "513",
-  "cycle": {
-    "completedCount": 56,
-    "cycleMax": 175,
-    "baselineCompletedCount": 56,
-    "source": "chatgpt_dispatch",
-    "lastRequestId": "pcm-513-20260917-v57-v63",
-    "updatedAt": "2026-09-17T16:18:45.139765+00:00",
-    "nextValve": 57,
-    "baselineOnly": true,
-    "line": "513",
-    "lastCompletedValve": 56,
-    "sapCompletedValves": [],
-    "note": "Sequência preventiva confirmada até V56; válvulas SAP concluídas passam a contar como preventivas.",
-    "completedThrough": 56
-  },
-  "plans": [
+  "valves": [
     {
-      "completedValves": [],
-      "previousCompletedThrough": 56,
-      "linkedSapOrderIds": [],
-      "startValve": 57,
-      "plannedDate": "A definir",
-      "line": "513",
-      "endValve": 63,
-      "createdAt": "2026-09-17T16:18:45.139765+00:00",
-      "updatedAt": "2026-09-17T16:18:45.139765+00:00",
-      "targetCount": 7,
-      "status": "planejado",
-      "month": "2026-09",
-      "lastRequestId": "pcm-513-20260917-v57-v63",
-      "source": "chatgpt_dispatch",
-      "valves": [
-        57,
-        58,
-        59,
-        60,
-        61,
-        62,
-        63
-      ],
-      "id": "2026-09-513"
+      "docId": "1",
+      "valveNumber": 1,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "2",
+      "valveNumber": 2,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "3",
+      "valveNumber": 3,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "4",
+      "valveNumber": 4,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "5",
+      "valveNumber": 5,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "6",
+      "valveNumber": 6,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "7",
+      "valveNumber": 7,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "8",
+      "valveNumber": 8,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "9",
+      "valveNumber": 9,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 4
+    },
+    {
+      "docId": "10",
+      "valveNumber": 10,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "11",
+      "valveNumber": 11,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 3
+    },
+    {
+      "docId": "12",
+      "valveNumber": 12,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "13",
+      "valveNumber": 13,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "14",
+      "valveNumber": 14,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "15",
+      "valveNumber": 15,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "16",
+      "valveNumber": 16,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "17",
+      "valveNumber": 17,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "18",
+      "valveNumber": 18,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "19",
+      "valveNumber": 19,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "20",
+      "valveNumber": 20,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "21",
+      "valveNumber": 21,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "22",
+      "valveNumber": 22,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "23",
+      "valveNumber": 23,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "24",
+      "valveNumber": 24,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "25",
+      "valveNumber": 25,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "26",
+      "valveNumber": 26,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 3
+    },
+    {
+      "docId": "27",
+      "valveNumber": 27,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 3
+    },
+    {
+      "docId": "28",
+      "valveNumber": 28,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "29",
+      "valveNumber": 29,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "30",
+      "valveNumber": 30,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 3
+    },
+    {
+      "docId": "31",
+      "valveNumber": 31,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "32",
+      "valveNumber": 32,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "33",
+      "valveNumber": 33,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "34",
+      "valveNumber": 34,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "35",
+      "valveNumber": 35,
+      "sonda_status": "jumpeada",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "36",
+      "valveNumber": 36,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "37",
+      "valveNumber": 37,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "38",
+      "valveNumber": 38,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "39",
+      "valveNumber": 39,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "40",
+      "valveNumber": 40,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "41",
+      "valveNumber": 41,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "42",
+      "valveNumber": 42,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "43",
+      "valveNumber": 43,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "44",
+      "valveNumber": 44,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "45",
+      "valveNumber": 45,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "46",
+      "valveNumber": 46,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "47",
+      "valveNumber": 47,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "48",
+      "valveNumber": 48,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "49",
+      "valveNumber": 49,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "50",
+      "valveNumber": 50,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "51",
+      "valveNumber": 51,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "52",
+      "valveNumber": 52,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "53",
+      "valveNumber": 53,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "54",
+      "valveNumber": 54,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "55",
+      "valveNumber": 55,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "56",
+      "valveNumber": 56,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "57",
+      "valveNumber": 57,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "58",
+      "valveNumber": 58,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "59",
+      "valveNumber": 59,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "60",
+      "valveNumber": 60,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "61",
+      "valveNumber": 61,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "62",
+      "valveNumber": 62,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "63",
+      "valveNumber": 63,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "64",
+      "valveNumber": 64,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "65",
+      "valveNumber": 65,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "66",
+      "valveNumber": 66,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "67",
+      "valveNumber": 67,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "71",
+      "valveNumber": 71,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "72",
+      "valveNumber": 72,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "73",
+      "valveNumber": 73,
+      "sonda_status": "jumpeada",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "74",
+      "valveNumber": 74,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "75",
+      "valveNumber": 75,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "76",
+      "valveNumber": 76,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 3
+    },
+    {
+      "docId": "78",
+      "valveNumber": 78,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "79",
+      "valveNumber": 79,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "80",
+      "valveNumber": 80,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "81",
+      "valveNumber": 81,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "84",
+      "valveNumber": 84,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "85",
+      "valveNumber": 85,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "90",
+      "valveNumber": 90,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "91",
+      "valveNumber": 91,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "95",
+      "valveNumber": 95,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "98",
+      "valveNumber": 98,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 7
+    },
+    {
+      "docId": "103",
+      "valveNumber": 103,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 4
+    },
+    {
+      "docId": "104",
+      "valveNumber": 104,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "106",
+      "valveNumber": 106,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "107",
+      "valveNumber": 107,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "109",
+      "valveNumber": 109,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "110",
+      "valveNumber": 110,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "111",
+      "valveNumber": 111,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "113",
+      "valveNumber": 113,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "117",
+      "valveNumber": 117,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "123",
+      "valveNumber": 123,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "129",
+      "valveNumber": 129,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "130",
+      "valveNumber": 130,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "132",
+      "valveNumber": 132,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "136",
+      "valveNumber": 136,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "137",
+      "valveNumber": 137,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "138",
+      "valveNumber": 138,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "139",
+      "valveNumber": 139,
+      "sonda_status": "jumpeada",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "140",
+      "valveNumber": 140,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 4
+    },
+    {
+      "docId": "141",
+      "valveNumber": 141,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "142",
+      "valveNumber": 142,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "150",
+      "valveNumber": 150,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "153",
+      "valveNumber": 153,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "155",
+      "valveNumber": 155,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "157",
+      "valveNumber": 157,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "158",
+      "valveNumber": 158,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "166",
+      "valveNumber": 166,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "170",
+      "valveNumber": 170,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 3
+    },
+    {
+      "docId": "171",
+      "valveNumber": 171,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "172",
+      "valveNumber": 172,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "174",
+      "valveNumber": 174,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "2067167",
+      "valveNumber": 2067167,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
     }
   ],
-  "sapOrders": [],
-  "notionSyncQueue": [],
+  "opportunities": [],
   "message": "Estado do app/Firebase relido em modo somente consulta."
 }
