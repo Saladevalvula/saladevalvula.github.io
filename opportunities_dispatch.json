@@ -1,17 +1,17 @@
 {
-  "enabled": false,
-  "requestId": "pcm-l512-v4-tucho-20261212",
-  "requestedAt": "2026-12-12T13:57:10-03:00",
+  "enabled": true,
+  "requestId": "opp-l513-v110-v4-20261217-1856",
+  "requestedAt": "2026-12-17T19:03:45-03:00",
   "items": [
     {
-      "key": "pcm-L512-V4-tucho-v8",
-      "line": "512",
-      "valve": "4",
-      "subset": "Tucho",
-      "text": "Trocar tucho V8 na próxima oportunidade de linha parada. Individual de enchimento foi elevado com a linha rodando por mal cheia.",
-      "name": "PCM",
+      "key": "opp-L513-V110-V4-20261217",
+      "line": "513",
+      "valve": "110",
+      "subset": "V4",
+      "text": "Concluir retirada/reparo do alojamento da V4 muito amassado. Relato associado: válvula espumando muito e mal cheia.",
+      "name": "Emerson Sup OW Ambev",
       "shift": "A definir",
-      "notionPageId": "434c5fcf-62b4-81da-ba26-e6bebfecbfe2"
+      "notionPageId": "439c5fcf-62b4-81ce-bcee-e5e8da4c6def"
     }
   ]
 }
