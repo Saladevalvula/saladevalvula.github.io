@@ -1,15 +1,15 @@
 {
   "status": "verified",
-  "requestId": "pcm-l512-v4-tucho-20261212",
-  "requestedAt": "2026-12-12T13:57:10-03:00",
-  "verifiedAt": "2026-12-12T16:55:57.294801+00:00",
+  "requestId": "opp-l513-v110-v4-20261217-1856",
+  "requestedAt": "2026-12-17T19:03:45-03:00",
+  "verifiedAt": "2026-12-17T22:24:29.272920+00:00",
   "items": [
     {
-      "id": "pcm-L512-V4-tucho-v8",
-      "line": "512",
-      "valve": "4",
-      "subset": "Tucho",
-      "text": "Trocar tucho V8 na próxima oportunidade de linha parada. Individual de enchimento foi elevado com a linha rodando por mal cheia.",
+      "id": "opp-L513-V110-V4-20261217",
+      "line": "513",
+      "valve": "110",
+      "subset": "V4",
+      "text": "Concluir retirada/reparo do alojamento da V4 muito amassado. Relato associado: válvula espumando muito e mal cheia.",
       "status": "aberta"
     }
   ],
