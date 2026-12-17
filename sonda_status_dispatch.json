@@ -1,5 +1,21 @@
 {
-  "enabled": false,
-  "requestedAt": "2026-12-17T02:58:24.525Z",
-  "items": []
+  "enabled": true,
+  "requestedAt": "2026-12-17T15:50:50.162-03:00",
+  "items": [
+    {
+      "line": "513",
+      "valve": "5",
+      "status": "jumpeada"
+    },
+    {
+      "line": "513",
+      "valve": "80",
+      "status": "jumpeada"
+    },
+    {
+      "line": "513",
+      "valve": "104",
+      "status": "jumpeada"
+    }
+  ]
 }
