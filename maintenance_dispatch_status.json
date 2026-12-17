@@ -1,14 +1,14 @@
 {
   "status": "verified",
   "schema": "history_v2",
-  "pageId": "439c5fcf-62b4-819f-bab0-dfa2af362cc2",
-  "requestedAt": "2026-12-17T09:15:54.159Z",
-  "verifiedAt": "2026-12-17T09:16:23.527900+00:00",
-  "line": "514",
-  "valve": "33",
+  "pageId": "439c5fcf-62b4-81ce-bcee-e5e8da4c6def",
+  "requestedAt": "2026-12-17T19:03:45-03:00",
+  "verifiedAt": "2026-12-17T22:24:38.065179+00:00",
+  "line": "513",
+  "valve": "110",
   "records": [
     {
-      "subset": "Geral",
+      "subset": "V4",
       "type": "corretiva",
       "count": 1
     }
