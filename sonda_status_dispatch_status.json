@@ -1,36 +1,11 @@
 {
   "status": "verified",
-  "requestedAt": "2026-12-15T00:59:24.677Z",
-  "verifiedAt": "2026-12-15T01:01:55.585600+00:00",
+  "requestedAt": "2026-12-17T02:58:24.525Z",
+  "verifiedAt": "2026-12-17T02:58:44.903354+00:00",
   "items": [
     {
-      "line": "512",
-      "valve": "22",
-      "sonda_status": "jumpeada"
-    },
-    {
-      "line": "512",
-      "valve": "29",
-      "sonda_status": "jumpeada"
-    },
-    {
-      "line": "512",
-      "valve": "37",
-      "sonda_status": "jumpeada"
-    },
-    {
-      "line": "512",
-      "valve": "74",
-      "sonda_status": "ok"
-    },
-    {
-      "line": "512",
-      "valve": "111",
-      "sonda_status": "jumpeada"
-    },
-    {
-      "line": "512",
-      "valve": "157",
+      "line": "513",
+      "valve": "73",
       "sonda_status": "jumpeada"
     }
   ],
