@@ -1,12 +1,5 @@
 {
-  "enabled": true,
+  "enabled": false,
   "requestedAt": "2026-12-17T15:50:05.127-03:00",
-  "pageIds": [
-    "437c5fcf-62b4-81b0-b825-cabe9d1554b8",
-    "435c5fcf-62b4-8191-9e94-d7991ffa2f2d",
-    "439c5fcf-62b4-81d2-88de-fbdc82450b9a",
-    "3f8c5fcf-62b4-8157-b472-dc934846bce7",
-    "3f8c5fcf-62b4-81be-9e2e-d4761e427612",
-    "3f8c5fcf-62b4-8139-a609-dbc0f145beab"
-  ]
+  "pageIds": []
 }
