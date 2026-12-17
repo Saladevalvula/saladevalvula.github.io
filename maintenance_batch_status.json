@@ -1,13 +1,13 @@
 {
   "status": "verified",
-  "requestedAt": "2026-12-16T09:17:47.911Z",
-  "verifiedAt": "2026-12-16T09:18:12.173485+00:00",
-  "count": 2,
+  "requestedAt": "2026-12-17T02:58:24.525Z",
+  "verifiedAt": "2026-12-17T02:59:00.521241+00:00",
+  "count": 4,
   "items": [
     {
-      "pageId": "438c5fcf-62b4-813e-a382-c550bb4b2536",
+      "pageId": "439c5fcf-62b4-81d2-88de-fbdc82450b9a",
       "line": "513",
-      "valve": "90",
+      "valve": "73",
       "records": [
         {
           "subset": "SONDA",
@@ -17,9 +17,33 @@
       ]
     },
     {
-      "pageId": "438c5fcf-62b4-812f-a93b-e6537a5066fa",
+      "pageId": "439c5fcf-62b4-81a9-955e-c52610ba4563",
       "line": "513",
-      "valve": "7",
+      "valve": "109",
+      "records": [
+        {
+          "subset": "V3",
+          "type": "corretiva",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "pageId": "439c5fcf-62b4-81ed-b780-c582078f3158",
+      "line": "513",
+      "valve": "71",
+      "records": [
+        {
+          "subset": "V3",
+          "type": "corretiva",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "pageId": "439c5fcf-62b4-8157-b45e-d91c0f214448",
+      "line": "513",
+      "valve": "72",
       "records": [
         {
           "subset": "V3",
