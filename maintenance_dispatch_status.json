@@ -1,14 +1,14 @@
 {
   "status": "verified",
   "schema": "history_v2",
-  "pageId": "439c5fcf-62b4-81ce-bcee-e5e8da4c6def",
-  "requestedAt": "2026-12-17T19:03:45-03:00",
-  "verifiedAt": "2026-12-17T22:24:38.065179+00:00",
-  "line": "513",
-  "valve": "110",
+  "pageId": "43ac5fcf-62b4-81fd-843d-ed973bb5e8c2",
+  "requestedAt": "2026-12-18T15:20:25-03:00",
+  "verifiedAt": "2026-12-18T18:20:53.350067+00:00",
+  "line": "512",
+  "valve": "119",
   "records": [
     {
-      "subset": "V4",
+      "subset": "Acionamento V3",
       "type": "corretiva",
       "count": 1
     }
