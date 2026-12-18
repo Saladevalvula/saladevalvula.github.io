@@ -1,34 +1,74 @@
 {
   "status": "verified",
-  "requestedAt": "2026-12-17T19:03:30-03:00",
-  "verifiedAt": "2026-12-17T22:04:56.743536+00:00",
+  "requestedAt": "2026-12-18T15:19:48-03:00",
+  "verifiedAt": "2026-12-18T18:20:08.431353+00:00",
   "mode": "valve",
-  "line": "513",
-  "valve": "110",
+  "line": "512",
+  "valve": "119",
   "parent": {
-    "valveNumber": 110
+    "historico": [
+      {
+        "id": "1787347666699",
+        "type": "corretiva",
+        "status": "ok",
+        "isCritical": false,
+        "description": "[OPORTUNIDADE] Defeito: Vazamento no tucho da v8 | Solução: Normalizado no OH (Exec: Wallace )",
+        "timestamp": "2026-08-21T21:27:46.699Z",
+        "subset": "V8"
+      }
+    ],
+    "valveNumber": 119
   },
   "historyV2": [
     {
-      "executante": "",
-      "description": "[V110 — Corretiva: troca de sonda queimada] | Sonda queimada; causa da queima não identificada. | 1º turno. Wallace revisou uma sonda e a entregou ao operador, que a instalou. A troca funcionou. As anotações de 11h59 e 12h59 do Hora a Hora se referem à mesma atuação.",
-      "source": "chatgpt_notion_dispatch",
-      "line": "513",
-      "id": "notion-5bbc1a48439e211031ff",
-      "type": "corretiva",
-      "subset": "SONDA",
-      "valve": "110",
-      "turno": "",
-      "createdAt": "2026-12-12T19:14:54.906767+00:00",
-      "updatedAt": "2026-12-12T19:14:54.906767+00:00",
-      "status": "ok",
-      "notionPageId": "434c5fcf-62b4-81f9-b54f-cb75e2758751",
+      "updatedAt": "2026-08-22T01:41:02.905713+00:00",
+      "materialCostConfidence": "pending",
+      "materialCostReferenceAt": "2026-08-23T17:21:50.473768+00:00",
       "isCritical": false,
-      "timestamp": "2026-12-12T03:00:00+00:00",
-      "recordId": "notion-5bbc1a48439e211031ff"
+      "source": "legacy_migration",
+      "timestamp": "2026-08-21T21:27:46.699Z",
+      "id": "1787347666699",
+      "costBackfillRequestId": "history-cost-apply-20260823-1415",
+      "valve": "119",
+      "materialCostBasis": "pending_unit_cost",
+      "costBackfillVersion": 1,
+      "costedMaterialCodes": [],
+      "materialCostStatus": "pending_unit_cost",
+      "description": "[OPORTUNIDADE] Defeito: Vazamento no tucho da v8 | Solução: Normalizado no OH (Exec: Wallace )",
+      "materialCostEstimated": 0.0,
+      "line": "512",
+      "materialCostMatchedCount": 7,
+      "materialCostPricedCount": 0,
+      "materialCostCurrency": "BRL",
+      "materialCostNote": "Materiais correlacionados pelo subconjunto; valores unitários ainda incompletos.",
+      "type": "corretiva",
+      "subset": "V8",
+      "materialCostIsActual": false,
+      "status": "ok",
+      "linkedMaterialCodes": [
+        "50052294",
+        "50052410",
+        "50062887",
+        "50063003",
+        "50266584",
+        "50286073",
+        "50287131"
+      ],
+      "createdAt": "2026-08-21T21:27:46.699Z",
+      "recordId": "legacy-f90e3e5b4847d481dea468fc"
     }
   ],
-  "historyLegacy": [],
+  "historyLegacy": [
+    {
+      "id": "1787347666699",
+      "type": "corretiva",
+      "status": "ok",
+      "isCritical": false,
+      "description": "[OPORTUNIDADE] Defeito: Vazamento no tucho da v8 | Solução: Normalizado no OH (Exec: Wallace )",
+      "timestamp": "2026-08-21T21:27:46.699Z",
+      "subset": "V8"
+    }
+  ],
   "opportunities": [],
   "note": "historyV2 é o histórico usado pela automação Notion→Firebase; historyLegacy é o array legado do documento pai usado por telas antigas do app.",
   "message": "Estado do app/Firebase relido em modo somente consulta."
