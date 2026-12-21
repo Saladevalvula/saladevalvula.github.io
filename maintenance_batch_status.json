@@ -1,65 +1,75 @@
 {
   "status": "verified",
-  "requestedAt": "2026-12-21T19:42:57.791-03:00",
-  "verifiedAt": "2026-12-21T22:43:34.144798+00:00",
+  "requestedAt": "2026-12-21T20:06:21.026-03:00",
+  "verifiedAt": "2026-12-21T23:06:54.233376+00:00",
   "count": 5,
   "items": [
     {
-      "pageId": "43dc5fcf-62b4-8187-8a33-e96a8eb5c4ea",
+      "pageId": "43dc5fcf-62b4-81a0-8714-f1310c8f6144",
       "line": "512",
-      "valve": "132",
+      "valve": "39",
       "records": [
         {
-          "subset": "V8",
+          "subset": "SMC",
+          "type": "corretiva",
+          "count": 1
+        },
+        {
+          "subset": "V7",
           "type": "corretiva",
           "count": 1
         }
       ]
     },
     {
-      "pageId": "43dc5fcf-62b4-81ca-ba71-ddddff8931e0",
-      "line": "512",
-      "valve": "147",
-      "records": [
-        {
-          "subset": "V8",
-          "type": "corretiva",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "pageId": "43dc5fcf-62b4-81aa-9cf8-f01069b2817a",
-      "line": "512",
-      "valve": "106",
-      "records": [
-        {
-          "subset": "V8",
-          "type": "inspecao",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "pageId": "43dc5fcf-62b4-81e4-94af-f4a8511bc2d5",
-      "line": "512",
-      "valve": "147",
-      "records": [
-        {
-          "subset": "Tucho",
-          "type": "inspecao",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "pageId": "43dc5fcf-62b4-8160-b8b7-c384640c0b5a",
+      "pageId": "43dc5fcf-62b4-81c4-8902-c4961f5af2a9",
       "line": "512",
       "valve": "40",
       "records": [
         {
-          "subset": "Tucho",
-          "type": "inspecao",
+          "subset": "SMC",
+          "type": "corretiva",
+          "count": 1
+        },
+        {
+          "subset": "V7",
+          "type": "corretiva",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "pageId": "43dc5fcf-62b4-81bf-be31-e47f32ca45b0",
+      "line": "512",
+      "valve": "20",
+      "records": [
+        {
+          "subset": "V2",
+          "type": "corretiva",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "pageId": "43dc5fcf-62b4-8133-a113-f4e67a4c81e7",
+      "line": "512",
+      "valve": "21",
+      "records": [
+        {
+          "subset": "V2",
+          "type": "corretiva",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "pageId": "43dc5fcf-62b4-81da-81b4-eef935f4c74b",
+      "line": "512",
+      "valve": "22",
+      "records": [
+        {
+          "subset": "V2",
+          "type": "corretiva",
           "count": 1
         }
       ]
