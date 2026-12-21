@@ -1,8 +1,8 @@
 {
   "status": "verified",
-  "requestedAt": "2026-12-21T20:06:21.026-03:00",
-  "verifiedAt": "2026-12-21T23:06:54.233376+00:00",
-  "count": 5,
+  "requestedAt": "2026-12-21T20:07:50.602-03:00",
+  "verifiedAt": "2026-12-21T23:08:17.472951+00:00",
+  "count": 2,
   "items": [
     {
       "pageId": "43dc5fcf-62b4-81a0-8714-f1310c8f6144",
@@ -33,42 +33,6 @@
         },
         {
           "subset": "V7",
-          "type": "corretiva",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "pageId": "43dc5fcf-62b4-81bf-be31-e47f32ca45b0",
-      "line": "512",
-      "valve": "20",
-      "records": [
-        {
-          "subset": "V2",
-          "type": "corretiva",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "pageId": "43dc5fcf-62b4-8133-a113-f4e67a4c81e7",
-      "line": "512",
-      "valve": "21",
-      "records": [
-        {
-          "subset": "V2",
-          "type": "corretiva",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "pageId": "43dc5fcf-62b4-81da-81b4-eef935f4c74b",
-      "line": "512",
-      "valve": "22",
-      "records": [
-        {
-          "subset": "V2",
           "type": "corretiva",
           "count": 1
         }
