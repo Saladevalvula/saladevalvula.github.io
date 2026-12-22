@@ -1,13 +1,13 @@
 {
   "status": "verified",
-  "requestedAt": "2026-12-22T15:22:14.820-03:00",
-  "verifiedAt": "2026-12-22T18:23:22.653215+00:00",
-  "count": 2,
+  "requestedAt": "2026-12-22T18:20:26.351-03:00",
+  "verifiedAt": "2026-12-22T22:07:05.774933+00:00",
+  "count": 3,
   "items": [
     {
-      "pageId": "43ec5fcf-62b4-81ee-9b62-c646310edd2c",
+      "pageId": "43ec5fcf-62b4-81d0-9c9b-e6b5fda1dce3",
       "line": "512",
-      "valve": "21",
+      "valve": "28",
       "records": [
         {
           "subset": "V2",
@@ -17,12 +17,24 @@
       ]
     },
     {
-      "pageId": "43ec5fcf-62b4-8107-85fc-c831702b807b",
+      "pageId": "43ec5fcf-62b4-8130-bf76-f9ef0843c378",
       "line": "512",
-      "valve": "28",
+      "valve": "29",
       "records": [
         {
-          "subset": "Geral",
+          "subset": "V2",
+          "type": "corretiva",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "pageId": "43ec5fcf-62b4-810b-9055-dd0f626b76c0",
+      "line": "512",
+      "valve": "30",
+      "records": [
+        {
+          "subset": "V2",
           "type": "corretiva",
           "count": 1
         }
