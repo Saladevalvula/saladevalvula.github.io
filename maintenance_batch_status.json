@@ -1,38 +1,28 @@
 {
   "status": "verified",
-  "requestedAt": "2026-12-21T20:07:50.602-03:00",
-  "verifiedAt": "2026-12-21T23:08:17.472951+00:00",
+  "requestedAt": "2026-12-22T15:22:14.820-03:00",
+  "verifiedAt": "2026-12-22T18:23:22.653215+00:00",
   "count": 2,
   "items": [
     {
-      "pageId": "43dc5fcf-62b4-81a0-8714-f1310c8f6144",
+      "pageId": "43ec5fcf-62b4-81ee-9b62-c646310edd2c",
       "line": "512",
-      "valve": "39",
+      "valve": "21",
       "records": [
         {
-          "subset": "SMC",
-          "type": "corretiva",
-          "count": 1
-        },
-        {
-          "subset": "V7",
+          "subset": "V2",
           "type": "corretiva",
           "count": 1
         }
       ]
     },
     {
-      "pageId": "43dc5fcf-62b4-81c4-8902-c4961f5af2a9",
+      "pageId": "43ec5fcf-62b4-8107-85fc-c831702b807b",
       "line": "512",
-      "valve": "40",
+      "valve": "28",
       "records": [
         {
-          "subset": "SMC",
-          "type": "corretiva",
-          "count": 1
-        },
-        {
-          "subset": "V7",
+          "subset": "Geral",
           "type": "corretiva",
           "count": 1
         }
