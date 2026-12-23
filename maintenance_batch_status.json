@@ -1,64 +1,45 @@
 {
   "status": "verified",
-  "requestedAt": "2026-12-23T06:20:52.160-03:00",
-  "verifiedAt": "2026-12-23T09:21:32.163767+00:00",
-  "count": 5,
+  "requestedAt": "2026-12-23T15:22:39.211-03:00",
+  "verifiedAt": "2026-12-23T18:23:11.516542+00:00",
+  "count": 3,
   "items": [
     {
-      "pageId": "43fc5fcf-62b4-8157-849b-f69e5af4cc1a",
-      "line": "513",
-      "valve": "46",
+      "pageId": "43fc5fcf-62b4-8159-aa0d-e80b7e6fc421",
+      "line": "512",
+      "valve": "21",
       "records": [
         {
-          "subset": "SONDA",
-          "type": "inspecao",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "pageId": "43fc5fcf-62b4-813c-93e6-ea6ef520e017",
-      "line": "514",
-      "valve": "27",
-      "records": [
-        {
-          "subset": "Geral",
+          "subset": "Tucho",
           "type": "corretiva",
           "count": 1
         }
       ]
     },
     {
-      "pageId": "43fc5fcf-62b4-81ef-b746-e698465feb0f",
-      "line": "514",
-      "valve": "28",
+      "pageId": "43fc5fcf-62b4-8146-bdf1-f7262b011064",
+      "line": "512",
+      "valve": "22",
       "records": [
         {
-          "subset": "Geral",
+          "subset": "Tucho",
           "type": "corretiva",
           "count": 1
         }
       ]
     },
     {
-      "pageId": "43fc5fcf-62b4-81ae-9c95-f18a1f4e963c",
-      "line": "514",
-      "valve": "19",
+      "pageId": "43fc5fcf-62b4-8192-8ace-c63fc27e8f8b",
+      "line": "512",
+      "valve": "23",
       "records": [
         {
-          "subset": "Geral",
+          "subset": "Acionamento V3",
           "type": "corretiva",
           "count": 1
-        }
-      ]
-    },
-    {
-      "pageId": "43fc5fcf-62b4-81c6-9e4b-ce0feecdc9da",
-      "line": "514",
-      "valve": "20",
-      "records": [
+        },
         {
-          "subset": "Geral",
+          "subset": "V8",
           "type": "corretiva",
           "count": 1
         }
