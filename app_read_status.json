@@ -1,74 +1,34 @@
 {
   "status": "verified",
-  "requestedAt": "2026-12-18T15:19:48-03:00",
-  "verifiedAt": "2026-12-18T18:20:08.431353+00:00",
+  "requestedAt": "2026-12-24T19:28:25.854Z",
+  "verifiedAt": "2026-12-24T19:28:44.695065+00:00",
   "mode": "valve",
-  "line": "512",
-  "valve": "119",
+  "line": "513",
+  "valve": "114",
   "parent": {
-    "historico": [
-      {
-        "id": "1787347666699",
-        "type": "corretiva",
-        "status": "ok",
-        "isCritical": false,
-        "description": "[OPORTUNIDADE] Defeito: Vazamento no tucho da v8 | Solução: Normalizado no OH (Exec: Wallace )",
-        "timestamp": "2026-08-21T21:27:46.699Z",
-        "subset": "V8"
-      }
-    ],
-    "valveNumber": 119
+    "valveNumber": 114
   },
   "historyV2": [
     {
-      "updatedAt": "2026-08-22T01:41:02.905713+00:00",
-      "materialCostConfidence": "pending",
-      "materialCostReferenceAt": "2026-08-23T17:21:50.473768+00:00",
       "isCritical": false,
-      "source": "legacy_migration",
-      "timestamp": "2026-08-21T21:27:46.699Z",
-      "id": "1787347666699",
-      "costBackfillRequestId": "history-cost-apply-20260823-1415",
-      "valve": "119",
-      "materialCostBasis": "pending_unit_cost",
-      "costBackfillVersion": 1,
-      "costedMaterialCodes": [],
-      "materialCostStatus": "pending_unit_cost",
-      "description": "[OPORTUNIDADE] Defeito: Vazamento no tucho da v8 | Solução: Normalizado no OH (Exec: Wallace )",
-      "materialCostEstimated": 0.0,
-      "line": "512",
-      "materialCostMatchedCount": 7,
-      "materialCostPricedCount": 0,
-      "materialCostCurrency": "BRL",
-      "materialCostNote": "Materiais correlacionados pelo subconjunto; valores unitários ainda incompletos.",
-      "type": "corretiva",
-      "subset": "V8",
-      "materialCostIsActual": false,
+      "notionPageId": "440c5fcf-62b4-818d-84ea-ca6907867be4",
+      "timestamp": "2026-12-24T03:00:00+00:00",
+      "updatedAt": "2026-12-24T19:27:03.280782+00:00",
+      "line": "513",
+      "description": "[V114 — troca de sonda e reset do cabeçote] | Hora a Hora L513, 14h59: ECH — queimou sonda da válvula 114. Wallace confirmou em 24/12: instalada sonda nova do estoque da L512; houve falha de sinal após a instalação; reset do cabeçote normalizou o funcionamento com a sonda nova.",
+      "valve": "114",
+      "source": "chatgpt_notion_dispatch",
+      "id": "notion-574d7c1ee21c02312437",
+      "subset": "SONDA",
+      "executante": "",
+      "createdAt": "2026-12-24T18:21:56.287471+00:00",
       "status": "ok",
-      "linkedMaterialCodes": [
-        "50052294",
-        "50052410",
-        "50062887",
-        "50063003",
-        "50266584",
-        "50286073",
-        "50287131"
-      ],
-      "createdAt": "2026-08-21T21:27:46.699Z",
-      "recordId": "legacy-f90e3e5b4847d481dea468fc"
+      "type": "corretiva",
+      "turno": "",
+      "recordId": "notion-574d7c1ee21c02312437"
     }
   ],
-  "historyLegacy": [
-    {
-      "id": "1787347666699",
-      "type": "corretiva",
-      "status": "ok",
-      "isCritical": false,
-      "description": "[OPORTUNIDADE] Defeito: Vazamento no tucho da v8 | Solução: Normalizado no OH (Exec: Wallace )",
-      "timestamp": "2026-08-21T21:27:46.699Z",
-      "subset": "V8"
-    }
-  ],
+  "historyLegacy": [],
   "opportunities": [],
   "note": "historyV2 é o histórico usado pela automação Notion→Firebase; historyLegacy é o array legado do documento pai usado por telas antigas do app.",
   "message": "Estado do app/Firebase relido em modo somente consulta."
