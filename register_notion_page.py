@@ -146,16 +146,23 @@ def build_records(page):
     line = line_raw[1:] if line_raw.upper().startswith("L") else line_raw
     if line not in MAX_VALVES:
         raise ValueError(f"Linha não suportada: {line_raw}")
-    if not re.fullmatch(r"\d+", valve_raw):
-        raise ValueError(f"Válvula deve conter apenas número: {valve_raw}")
-    valve = str(int(valve_raw))
-    if not 1 <= int(valve) <= MAX_VALVES[line]:
-        raise ValueError(f"Válvula fora da faixa da L{line}: {valve} (máx. {MAX_VALVES[line]})")
+    if valve_raw.upper() == "GERAL":
+        valve = "GERAL"
+        if type_raw.casefold() not in {"corretiva", "diagnóstico", "diagnostico"}:
+            raise ValueError("GERAL só aceita corretiva ou diagnóstico, não preventiva de válvula")
+    else:
+        if not re.fullmatch(r"\d+", valve_raw):
+            raise ValueError(f"Válvula deve conter número ou GERAL: {valve_raw}")
+        valve = str(int(valve_raw))
+        if not 1 <= int(valve) <= MAX_VALVES[line]:
+            raise ValueError(f"Válvula fora da faixa da L{line}: {valve} (máx. {MAX_VALVES[line]})")
     app_type = TYPE_MAP.get(type_raw.casefold())
     if not app_type:
         raise ValueError(f"Tipo não mapeado: {type_raw}")
     status_raw = sel(props.get("Status"))
     status = "pendente" if ("jumper" in status_raw.casefold() or "pend" in status_raw.casefold()) else "ok"
+    if valve == "GERAL" and not status_raw:
+        status = "nao_confirmado"
     timestamp = normalize_timestamp(dat(props.get("Data")) or page.get("last_edited_time") or page.get("created_time"))
     intervention, cause, observation = txt(props.get("Intervenção")), txt(props.get("Causa")), txt(props.get("Observação"))
     parts = ([f"[{intervention}]"] if intervention else []) + ([cause] if cause else []) + ([observation] if observation else [])
@@ -193,7 +200,7 @@ def matching_page_record_ids(line, valve, page_id):
 
 def upsert_records(line, valve, page_id, records, previous):
     # Parent doc only keeps metadata/status; history is now a subcollection.
-    parent = patch_doc(f"lines/{line}/valves/{valve}", {"valveNumber": {"integerValue": int(valve)}}, ["valveNumber"])
+    parent = patch_doc(f"lines/{line}/valves/{valve}", {"valveNumber": {"integerValue": 0 if valve == "GERAL" else int(valve)}}, ["valveNumber"])
     if parent.status_code not in (200, 201):
         raise RuntimeError(f"Falha ao preparar válvula: {parent.status_code} {parent.text[:300]}")
 
