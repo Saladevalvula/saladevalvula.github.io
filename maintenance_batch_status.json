@@ -1,29 +1,29 @@
 {
   "status": "verified",
-  "requestedAt": "2026-12-23T23:59:29.748-03:00",
-  "verifiedAt": "2026-12-24T02:59:56.414274+00:00",
+  "requestedAt": "2026-12-24T19:30:07.466+00:00",
+  "verifiedAt": "2026-12-24T19:30:37.777781+00:00",
   "count": 2,
   "items": [
     {
-      "pageId": "440c5fcf-62b4-81a5-b386-cc44bbd6f024",
-      "line": "512",
-      "valve": "77",
+      "pageId": "440c5fcf-62b4-81de-bab5-c7bb15beb4c0",
+      "line": "514",
+      "valve": "GERAL",
       "records": [
         {
-          "subset": "V3",
-          "type": "corretiva",
+          "subset": "Reguladora CO₂ (entrada geral)",
+          "type": "inspecao",
           "count": 1
         }
       ]
     },
     {
-      "pageId": "440c5fcf-62b4-816c-af6f-d175050a42e8",
-      "line": "513",
-      "valve": "172",
+      "pageId": "440c5fcf-62b4-8121-b8d6-c6e2e489e97e",
+      "line": "514",
+      "valve": "GERAL",
       "records": [
         {
-          "subset": "Geral",
-          "type": "inspecao",
+          "subset": "Reguladora CO₂ (entrada geral)",
+          "type": "corretiva",
           "count": 1
         }
       ]
