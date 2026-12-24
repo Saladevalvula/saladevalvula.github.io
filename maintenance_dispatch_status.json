@@ -2,14 +2,14 @@
   "status": "verified",
   "schema": "history_v2",
   "pageId": "440c5fcf-62b4-818d-84ea-ca6907867be4",
-  "requestedAt": "2026-12-24T15:21:22.645-03:00",
-  "verifiedAt": "2026-12-24T18:22:01.566333+00:00",
+  "requestedAt": "2026-12-24T19:26:45.944+00:00",
+  "verifiedAt": "2026-12-24T19:27:07.740494+00:00",
   "line": "513",
   "valve": "114",
   "records": [
     {
       "subset": "SONDA",
-      "type": "inspecao",
+      "type": "corretiva",
       "count": 1
     }
   ],
