@@ -514,3 +514,7 @@ Esse protocolo define:
 Antes de registrar qualquer manutenção, leia este arquivo e os scripts atuais do dispatcher correspondente.
 
 Se houver conflito entre este manual e o código atual do repositório, o código atual e os recibos de verificação prevalecem. Atualize este manual depois da mudança para manter a documentação coerente.
+
+## Atuações gerais da enchedora — 24/12/2026
+
+Wallace confirmou que a válvula reguladora de pressão da L514 pertence à entrada geral de CO₂ da máquina e não possui número. Componente: `Reguladora CO₂ (entrada geral)`. Na interface L514 → Registrar falha geral, selecionar esse componente específico. No Notion, usar Válvula = `GERAL` e o componente correspondente; GERAL é uma chave técnica, nunca V0 físico. O dispatcher de histórico aceita GERAL somente para corretiva ou diagnóstico e utiliza o documento geral já existente, sem alterar sondas ou ciclo preventivo. O leitor aceita mode: valve, valve: GERAL. O histórico V2 continua sendo a referência; filtros de Falhas Enchedora também incluem registros GERAL, preservando o tipo corretiva/inspeção. Quando não houver confirmação de resultado, não marcar OK. Não confundir troca com normalização comprovada. Reutilizar o PageId dos registros do mesmo fato.
