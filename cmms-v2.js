@@ -256,7 +256,7 @@
     if(!state.form.falhaType) return showToast('Selecione o Tipo de Falha!','error');
     localStorage.setItem('sala_valvulas_nome',state.form.name); localStorage.setItem('sala_valvulas_turno',state.form.shift);
     const id=Date.now().toString();
-    await createHistoryRecord(state.selectedLine,'GERAL',{id,timestamp:isoNow(),subset:'GERAL',type:'falha_geral',description:`[FALHA] ${state.form.falhaType}${state.form.description?' - '+state.form.description:''} (Exec: ${state.form.name}/${state.form.shift})`,executante:state.form.name,turno:state.form.shift,status:'ok',isCritical:false,source:'app'},id);
+    await createHistoryRecord(state.selectedLine,'GERAL',{id,timestamp:isoNow(),subset:state.selectedLine==='514'&&state.form.falhaType==='Reguladora CO₂ (entrada geral)'?state.form.falhaType:'GERAL',type:'falha_geral',description:`[FALHA] ${state.form.falhaType}${state.form.description?' - '+state.form.description:''} (Exec: ${state.form.name}/${state.form.shift})`,executante:state.form.name,turno:state.form.shift,status:'ok',isCritical:false,source:'app'},id);
     state.form.description='';state.form.falhaType='';state.step='line';showToast('Falha Registrada!','success');render(false);
   };
 
@@ -285,7 +285,7 @@
       if(valve && String(r.valve).toUpperCase()!==valve && `V${String(r.valve).toUpperCase()}`!==valve) return;
       if(f.historyType!=='all'){
         if(f.historyType==='sonda'&&r.subset!=='SONDA') return;
-        else if(f.historyType==='falha_geral'&&r.type!=='falha_geral') return;
+        else if(f.historyType==='falha_geral'&&r.type!=='falha_geral'&&String(r.valve)!=='GERAL') return;
         else if(!['sonda','falha_geral'].includes(f.historyType)&&r.type!==f.historyType) return;
       }
       if(f.subset&&f.subset!=='all'&&String(r.subset)!==String(f.subset)) return;
@@ -372,7 +372,7 @@
 
   window.openHistoryEdit=function(path){
     const r=historyDB[path]; if(!r)return showToast('Registro não encontrado.','error');
-    const line=String(r.line), subsets=(LINE_CONFIGS[line]?.subsets||['Geral']).concat(['Geral','SONDA','MC9','EA10']).filter((v,i,a)=>a.indexOf(v)===i);
+    const line=String(r.line), subsets=(LINE_CONFIGS[line]?.subsets||['Geral']).concat(['Geral','SONDA','MC9','EA10',r.subset||'Geral'],line==='514'&&String(r.valve)==='GERAL'?['Reguladora CO₂ (entrada geral)']:[]).filter((v,i,a)=>a.indexOf(v)===i);
     openModal('Editar registro',`<div class="space-y-3">
       <div class="grid grid-cols-2 gap-3"><div><label class="label-industrial">Linha</label><input class="input-industrial" value="L${esc(line)}" disabled></div><div><label class="label-industrial">Válvula</label><input class="input-industrial" value="${esc(r.valve)}" disabled></div></div>
       <div class="grid grid-cols-2 gap-3"><div><label class="label-industrial">Tipo</label><select id="ed-type" class="input-industrial"><option value="corretiva" ${r.type==='corretiva'?'selected':''}>Corretiva</option><option value="preventiva" ${r.type==='preventiva'?'selected':''}>Preventiva</option><option value="inspecao" ${r.type==='inspecao'?'selected':''}>Inspeção</option><option value="sonda_event" ${r.type==='sonda_event'?'selected':''}>Sonda</option><option value="falha_geral" ${r.type==='falha_geral'?'selected':''}>Falha Geral</option></select></div><div><label class="label-industrial">Componente</label><select id="ed-sub" class="input-industrial">${subsets.map(s=>`<option value="${esc(s)}" ${r.subset===s?'selected':''}>${esc(s)}</option>`).join('')}</select></div></div>
