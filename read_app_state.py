@@ -101,7 +101,8 @@ def opportunity_list(line=None, valve=None):
 
 def read_valve(cfg):
     line = validate_line(cfg.get("line"))
-    valve = validate_valve(line, cfg.get("valve"))
+    raw_valve = str(cfg.get("valve") or "").strip()
+    valve = "GERAL" if raw_valve.upper() == "GERAL" else validate_valve(line, raw_valve)
 
     r = get_doc(f"lines/{line}/valves/{valve}")
     if r.status_code == 404:
