@@ -1,15 +1,15 @@
 {
   "status": "verified",
   "schema": "history_v2",
-  "pageId": "441c5fcf-62b4-8100-9823-e4dd1d17c067",
-  "requestedAt": "2026-12-25T03:05:43.972Z",
-  "verifiedAt": "2026-12-25T03:06:09.047779+00:00",
-  "line": "513",
-  "valve": "114",
+  "pageId": "441c5fcf-62b4-810e-91a8-f09470e76fa4",
+  "requestedAt": "2026-12-25T18:23:02.176Z",
+  "verifiedAt": "2026-12-25T18:23:38.645513+00:00",
+  "line": "512",
+  "valve": "GERAL",
   "records": [
     {
       "subset": "Geral",
-      "type": "corretiva",
+      "type": "inspecao",
       "count": 1
     }
   ],
