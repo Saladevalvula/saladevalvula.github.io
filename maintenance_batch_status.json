@@ -1,29 +1,77 @@
 {
   "status": "verified",
-  "requestedAt": "2026-12-25T18:21:34.780Z",
-  "verifiedAt": "2026-12-25T18:22:01.808124+00:00",
-  "count": 2,
+  "requestedAt": "2026-12-26T09:13:20.540Z",
+  "verifiedAt": "2026-12-26T09:14:12.450823+00:00",
+  "count": 6,
   "items": [
     {
-      "pageId": "441c5fcf-62b4-8170-a1c3-d19272bd7d39",
+      "pageId": "442c5fcf-62b4-81d7-bda7-cc3fba1aa699",
       "line": "512",
       "valve": "21",
       "records": [
         {
-          "subset": "Tucho",
+          "subset": "Subconjunto",
           "type": "corretiva",
           "count": 1
         }
       ]
     },
     {
-      "pageId": "441c5fcf-62b4-8194-83c1-dafd6aa79880",
-      "line": "514",
+      "pageId": "442c5fcf-62b4-81a8-9652-d43950c9e8ee",
+      "line": "512",
+      "valve": "22",
+      "records": [
+        {
+          "subset": "Subconjunto",
+          "type": "corretiva",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "pageId": "442c5fcf-62b4-81c3-9750-fd923321e5bd",
+      "line": "512",
       "valve": "GERAL",
       "records": [
         {
-          "subset": "Reguladora CO₂ (entrada geral)",
+          "subset": "Geral",
           "type": "inspecao",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "pageId": "442c5fcf-62b4-817f-b645-d3c97271d7a3",
+      "line": "513",
+      "valve": "167",
+      "records": [
+        {
+          "subset": "Tulipa",
+          "type": "inspecao",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "pageId": "442c5fcf-62b4-81ca-a3b7-eb86b1d23105",
+      "line": "513",
+      "valve": "5",
+      "records": [
+        {
+          "subset": "SONDA",
+          "type": "corretiva",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "pageId": "442c5fcf-62b4-81e3-ab62-d94a3aa4506b",
+      "line": "513",
+      "valve": "5",
+      "records": [
+        {
+          "subset": "SONDA",
+          "type": "corretiva",
           "count": 1
         }
       ]
