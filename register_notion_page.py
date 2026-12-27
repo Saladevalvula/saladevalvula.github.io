@@ -25,7 +25,7 @@ ROOT = f"https://firestore.googleapis.com/v1/projects/{FIREBASE_PROJ}/databases/
 LOCAL_TZ = ZoneInfo("America/Sao_Paulo")
 
 MAX_VALVES = {"512": 175, "513": 175, "514": 72}
-TYPE_MAP = {"corretiva": "corretiva", "preventiva": "preventiva", "diagnóstico": "inspecao", "diagnostico": "inspecao"}
+TYPE_MAP = {"corretiva": "corretiva", "preventiva": "preventiva", "diagnóstico": "inspecao", "diagnostico": "inspecao", "operacional": "operacional"}
 
 
 def notion_headers():
@@ -148,8 +148,8 @@ def build_records(page):
         raise ValueError(f"Linha não suportada: {line_raw}")
     if valve_raw.upper() == "GERAL":
         valve = "GERAL"
-        if type_raw.casefold() not in {"corretiva", "diagnóstico", "diagnostico"}:
-            raise ValueError("GERAL só aceita corretiva ou diagnóstico, não preventiva de válvula")
+        if type_raw.casefold() not in {"corretiva", "diagnóstico", "diagnostico", "operacional"}:
+            raise ValueError("GERAL só aceita corretiva, diagnóstico ou operacional, não preventiva de válvula")
     else:
         if not re.fullmatch(r"\d+", valve_raw):
             raise ValueError(f"Válvula deve conter número ou GERAL: {valve_raw}")

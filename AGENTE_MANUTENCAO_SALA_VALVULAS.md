@@ -518,3 +518,13 @@ Se houver conflito entre este manual e o código atual do repositório, o códig
 ## Atuações gerais da enchedora — 24/12/2026
 
 Wallace confirmou que a válvula reguladora de pressão da L514 pertence à entrada geral de CO₂ da máquina e não possui número. Componente: `Reguladora CO₂ (entrada geral)`. Na interface L514 → Registrar falha geral, selecionar esse componente específico. No Notion, usar Válvula = `GERAL` e o componente correspondente; GERAL é uma chave técnica, nunca V0 físico. O dispatcher de histórico aceita GERAL somente para corretiva ou diagnóstico e utiliza o documento geral já existente, sem alterar sondas ou ciclo preventivo. O leitor aceita mode: valve, valve: GERAL. O histórico V2 continua sendo a referência; filtros de Falhas Enchedora também incluem registros GERAL, preservando o tipo corretiva/inspeção. Quando não houver confirmação de resultado, não marcar OK. Não confundir troca com normalização comprovada. Reutilizar o PageId dos registros do mesmo fato.
+
+## Operacional no dispatch de manutenção — decisão de 27/12/2026
+
+Por decisão do Wallace em 27/12/2026: **tudo do fechamento de turno entra no app** — atuações, observações operacionais e correlações com a mal cheia. Se não existir campo/tipo para registrar, o agente cria e registra.
+
+Mudança aplicada em `register_notion_page.py`:
+- `TYPE_MAP` passou a incluir `"operacional": "operacional"` — página do Notion com Tipo = Operacional agora cruza pelo dispatch de manutenção (single e batch) e é verificada como os demais tipos.
+- Válvula `GERAL` passou a aceitar também `operacional` (além de corretiva e diagnóstico), para os eventos de linha sem válvula específica (ex.: falta de cerveja, ar na tubulação, temperatura alta da cerveja, queda de pressão de ar comprimido).
+
+A separação antiga ("observação operacional não usa o dispatch de manutenção") fica substituída por esta decisão para os registros do fechamento de turno. Permanecem valendo: não inventar causa/horário/resultado, verificar por releitura (`verified`), preservar PageId e não duplicar registros.
