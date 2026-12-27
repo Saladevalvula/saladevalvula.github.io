@@ -528,3 +528,7 @@ Mudança aplicada em `register_notion_page.py`:
 - Válvula `GERAL` passou a aceitar também `operacional` (além de corretiva e diagnóstico), para os eventos de linha sem válvula específica (ex.: falta de cerveja, ar na tubulação, temperatura alta da cerveja, queda de pressão de ar comprimido).
 
 A separação antiga ("observação operacional não usa o dispatch de manutenção") fica substituída por esta decisão para os registros do fechamento de turno. Permanecem valendo: não inventar causa/horário/resultado, verificar por releitura (`verified`), preservar PageId e não duplicar registros.
+
+## Sync automático com filtro "Sincronizar" — decisão de 27/12/2026
+
+O workflow `sync.yml` roda a cada 30 minutos, mas o `sync_firebase.py` sincroniza **exclusivamente** as páginas com a caixa **"Sincronizar"** marcada no Notion. Regras: (1) só páginas marcadas; (2) a caixa só é desmarcada **depois** de o registro ser confirmado no Firebase; (3) se falhar, a página **permanece marcada** para nova tentativa — o registro é idempotente (sync_index), então tentar de novo nunca duplica. Páginas não marcadas (ex.: observações que o Wallace mandou deixar de fora, backfills pendentes) nunca são tocadas pela automação. Quem registra marca a caixa; a conferência é pelo recibo da Action e pela caixa desmarcada.
