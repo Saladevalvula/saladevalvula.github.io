@@ -1,7 +1,7 @@
 {
   "status": "verified",
-  "requestedAt": "2026-12-28T09:46:44.003-03:00",
-  "verifiedAt": "2026-12-28T12:47:10.616655+00:00",
+  "requestedAt": "2026-12-28T09:48:50.028-03:00",
+  "verifiedAt": "2026-12-28T12:49:21.986806+00:00",
   "mode": "line",
   "line": "513",
   "valves": [
@@ -554,7 +554,7 @@
     {
       "docId": "114",
       "valveNumber": 114,
-      "sonda_status": "ok",
+      "sonda_status": "jumpeada",
       "legacyHistoryCount": 0
     },
     {
@@ -716,19 +716,19 @@
   ],
   "opportunities": [
     {
-      "requestId": "opp-l513-v110-v4-20261217-1856",
-      "notionPageId": "439c5fcf-62b4-81ce-bcee-e5e8da4c6def",
-      "nome": "Emerson Sup OW Ambev",
-      "subset": "V4",
-      "linha": "513",
       "categoria": "PCM",
-      "status": "aberta",
       "turno": "A definir",
-      "source": "chatgpt_pcm_dispatch",
       "createdAt": "2026-12-17T22:24:27.329583+00:00",
-      "texto": "Concluir retirada/reparo do alojamento da V4 muito amassado. Relato associado: válvula espumando muito e mal cheia.",
+      "requestId": "opp-l513-v110-v4-20261217-1856",
+      "status": "aberta",
+      "nome": "Emerson Sup OW Ambev",
+      "source": "chatgpt_pcm_dispatch",
+      "subset": "V4",
       "updatedAt": "2026-12-17T22:24:27.329630+00:00",
+      "linha": "513",
       "valvula": 110,
+      "texto": "Concluir retirada/reparo do alojamento da V4 muito amassado. Relato associado: válvula espumando muito e mal cheia.",
+      "notionPageId": "439c5fcf-62b4-81ce-bcee-e5e8da4c6def",
       "id": "opp-L513-V110-V4-20261217"
     }
   ],
