@@ -1,11 +1,35 @@
 {
   "status": "verified",
-  "requestedAt": "2026-12-28T17:59:06.358Z",
-  "verifiedAt": "2026-12-28T17:59:30.966030+00:00",
-  "count": 3,
+  "requestedAt": "2026-12-28T18:17:04.391Z",
+  "verifiedAt": "2026-12-28T18:17:56.110850+00:00",
+  "count": 4,
   "items": [
     {
-      "pageId": "444c5fcf-62b4-81e0-b547-d96250dc3aaf",
+      "pageId": "444c5fcf-62b4-8173-8166-db72dbff0595",
+      "line": "512",
+      "valve": "60",
+      "records": [
+        {
+          "subset": "V8",
+          "type": "inspecao",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "pageId": "444c5fcf-62b4-8166-8de3-ed4af08ce6fb",
+      "line": "512",
+      "valve": "GERAL",
+      "records": [
+        {
+          "subset": "Geral",
+          "type": "operacional",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "pageId": "444c5fcf-62b4-81ff-a7eb-e717eaeb2279",
       "line": "512",
       "valve": "GERAL",
       "records": [
@@ -17,20 +41,8 @@
       ]
     },
     {
-      "pageId": "444c5fcf-62b4-8191-83b7-f27d0759386d",
+      "pageId": "444c5fcf-62b4-81f8-83bf-dc2caf316acb",
       "line": "513",
-      "valve": "GERAL",
-      "records": [
-        {
-          "subset": "Geral",
-          "type": "inspecao",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "pageId": "444c5fcf-62b4-81cf-a3c3-fa8ed96143d8",
-      "line": "514",
       "valve": "GERAL",
       "records": [
         {
