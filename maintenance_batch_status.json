@@ -1,45 +1,7 @@
 {
-  "status": "verified",
-  "requestedAt": "2026-12-28T14:16:37.279-03:00",
-  "verifiedAt": "2026-12-28T17:17:02.254912+00:00",
-  "count": 3,
-  "items": [
-    {
-      "pageId": "441c5fcf-62b4-8100-9823-e4dd1d17c067",
-      "line": "513",
-      "valve": "114",
-      "records": [
-        {
-          "subset": "Geral",
-          "type": "corretiva",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "pageId": "3f8c5fcf-62b4-8139-a609-dbc0f145beab",
-      "line": "513",
-      "valve": "139",
-      "records": [
-        {
-          "subset": "SONDA",
-          "type": "inspecao",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "pageId": "440c5fcf-62b4-818d-84ea-ca6907867be4",
-      "line": "513",
-      "valve": "114",
-      "records": [
-        {
-          "subset": "SONDA",
-          "type": "corretiva",
-          "count": 1
-        }
-      ]
-    }
-  ],
-  "message": "Lote registrado e verificado no Firebase V2."
+  "status": "failed",
+  "requestedAt": "2026-12-28T17:58:02.493Z",
+  "verifiedAt": "2026-12-28T17:58:52.491063+00:00",
+  "items": [],
+  "error": "HTTPSConnectionPool(host='firestore.googleapis.com', port=443): Read timed out. (read timeout=30)"
 }
