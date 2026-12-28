@@ -1,242 +1,736 @@
 {
   "status": "verified",
-  "requestedAt": "2026-12-26T09:13:34.568Z",
-  "verifiedAt": "2026-12-26T09:13:51.621151+00:00",
-  "mode": "valve",
+  "requestedAt": "2026-12-28T09:46:44.003-03:00",
+  "verifiedAt": "2026-12-28T12:47:10.616655+00:00",
+  "mode": "line",
   "line": "513",
-  "valve": "5",
-  "parent": {
-    "historico": [
-      {
-        "description": "Feito todas as válvulas.  Colocar parafuso na v2",
-        "timestamp": "2026-01-30T00:28:24.329Z",
-        "subset": "Geral",
-        "id": "1769732904329",
-        "isCritical": false,
-        "status": "observacao",
-        "turno": "Manhã",
-        "executante": "Wallace ",
-        "type": "corretiva"
-      },
-      {
-        "subset": "Geral",
-        "type": "preventiva",
-        "id": "1774457523592-0",
-        "timestamp": "2026-03-25T16:52:03.592Z",
-        "status": "ok",
-        "turno": "Manhã",
-        "isCritical": false,
-        "description": "Realizado troca de todos subconjuntos ",
-        "executante": "Wallace"
-      }
-    ],
-    "valveNumber": 5,
-    "sonda_status": "jumpeada"
-  },
-  "historyV2": [
+  "valves": [
     {
-      "createdAt": "2026-12-16T03:07:03.903324+00:00",
-      "notionPageId": "438c5fcf-62b4-81ab-9043-ef67baaa325c",
-      "isCritical": false,
-      "line": "513",
-      "subset": "V4",
-      "source": "chatgpt_notion_dispatch",
-      "valve": "5",
-      "executante": "",
-      "timestamp": "2026-12-15T03:00:00+00:00",
-      "turno": "",
-      "description": "[V5 — Ventilação da V4] | Hora a Hora L513, aba 15/12/2026, bloco 15h59. A anotação informa que a V4 foi ventilada e descreve a válvula como jumpeada. Não confirma instalação ou retirada do jumper no turno, nem normalização.",
-      "status": "pendente",
-      "id": "notion-a0fe8b3da43f8b72f668",
-      "updatedAt": "2026-12-16T03:07:03.903324+00:00",
-      "type": "corretiva",
-      "recordId": "notion-a0fe8b3da43f8b72f668"
+      "docId": "1",
+      "valveNumber": 1,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
     },
     {
-      "status": "pendente",
-      "description": "[V5 — Instalação de jumper] | Válvula anotada como travada | Hora a Hora L513, aba 13/12/2026, bloco 20h59. Horário exato e resultado posterior não informados. Registro histórico; não confirma o estado atual do jumper.\n\nConferência em 17/12/2026: segue jumpeada na L513, conforme foto da IHM Krones enviada por Wallace. A foto confirma o estado nessa conferência, não uma nova instalação.",
-      "line": "513",
-      "turno": "",
-      "createdAt": "2026-12-15T00:53:57.276056+00:00",
-      "notionPageId": "437c5fcf-62b4-81b0-b825-cabe9d1554b8",
-      "updatedAt": "2026-12-17T18:50:16.382792+00:00",
-      "valve": "5",
-      "id": "notion-5da61cd6e9fd0c92109c",
-      "executante": "",
-      "type": "corretiva",
-      "timestamp": "2026-12-13T03:00:00+00:00",
-      "subset": "SONDA",
-      "isCritical": false,
-      "source": "chatgpt_notion_dispatch",
-      "recordId": "notion-5da61cd6e9fd0c92109c"
+      "docId": "2",
+      "valveNumber": 2,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
     },
     {
-      "line": "513",
-      "timestamp": "2026-12-13T03:00:00+00:00",
-      "notionPageId": "437c5fcf-62b4-8153-8913-d096b9879d8d",
-      "subset": "Tucho",
-      "valve": "5",
-      "source": "chatgpt_notion_dispatch",
-      "id": "notion-63c6494770b561a6fe21",
-      "updatedAt": "2026-12-15T00:53:49.725981+00:00",
-      "turno": "",
-      "isCritical": false,
-      "status": "ok",
-      "type": "corretiva",
-      "executante": "",
-      "createdAt": "2026-12-15T00:53:49.725981+00:00",
-      "description": "[V5 — Troca do tucho da V4] | Hora a Hora L513, aba 13/12/2026, bloco 18h59. Horário exato e resultado posterior não informados.",
-      "recordId": "notion-63c6494770b561a6fe21"
+      "docId": "3",
+      "valveNumber": 3,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
     },
     {
-      "id": "notion-7372e98c597b2784c6dd",
-      "notionPageId": "437c5fcf-62b4-81ad-b2d6-e820d5e5bc11",
-      "executante": "",
-      "timestamp": "2026-12-13T03:00:00+00:00",
-      "source": "chatgpt_notion_dispatch",
-      "valve": "5",
-      "subset": "Tucho",
-      "isCritical": false,
-      "type": "corretiva",
-      "updatedAt": "2026-12-15T00:53:52.719165+00:00",
-      "description": "[V5 — Troca do tucho da V3 e da sonda; troca de boia anotada no mesmo bloco] | Hora a Hora L513, aba 13/12/2026, bloco 19h59. Horário exato e resultado posterior não informados.",
-      "createdAt": "2026-12-15T00:53:52.719165+00:00",
-      "status": "ok",
-      "line": "513",
-      "turno": "",
-      "recordId": "notion-7372e98c597b2784c6dd"
+      "docId": "4",
+      "valveNumber": 4,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
     },
     {
-      "type": "corretiva",
-      "notionPageId": "437c5fcf-62b4-81ad-b2d6-e820d5e5bc11",
-      "source": "chatgpt_notion_dispatch",
-      "description": "[V5 — Troca do tucho da V3 e da sonda; troca de boia anotada no mesmo bloco] | Hora a Hora L513, aba 13/12/2026, bloco 19h59. Horário exato e resultado posterior não informados.",
-      "subset": "SONDA",
-      "createdAt": "2026-12-15T00:53:52.719165+00:00",
-      "valve": "5",
-      "id": "notion-bb79c800baa534187cdc",
-      "isCritical": false,
-      "turno": "",
-      "status": "ok",
-      "updatedAt": "2026-12-15T00:53:52.719165+00:00",
-      "executante": "",
-      "line": "513",
-      "timestamp": "2026-12-13T03:00:00+00:00",
-      "recordId": "notion-bb79c800baa534187cdc"
+      "docId": "5",
+      "valveNumber": 5,
+      "sonda_status": "jumpeada",
+      "legacyHistoryCount": 2
     },
     {
-      "id": "notion-e934ba8b451c1e00f0ec",
-      "source": "chatgpt_notion_dispatch",
-      "subset": "V4",
-      "line": "513",
-      "updatedAt": "2026-12-15T00:52:58.673973+00:00",
-      "executante": "",
-      "valve": "5",
-      "timestamp": "2026-12-02T03:00:00+00:00",
-      "isCritical": false,
-      "type": "corretiva",
-      "turno": "",
-      "notionPageId": "437c5fcf-62b4-81ff-9c8e-d9010274dae5",
-      "createdAt": "2026-12-15T00:52:58.673973+00:00",
-      "status": "ok",
-      "description": "[V5 — Troca da V4] | Hora a Hora L513, aba 2/12/2026, bloco 21h59. Horário exato e resultado posterior não informados.",
-      "recordId": "notion-e934ba8b451c1e00f0ec"
+      "docId": "6",
+      "valveNumber": 6,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
     },
     {
-      "timestamp": "2026-09-17T17:08:21.792Z",
-      "line": "513",
-      "updatedAt": "2026-09-17T17:08:21.792Z",
-      "turno": "Manhã",
-      "source": "app",
-      "subset": "Geral",
-      "status": "ok",
-      "type": "preventiva",
-      "valve": "5",
-      "executante": "Wallace",
-      "id": "1789664901792-0",
-      "createdAt": "2026-09-17T17:08:21.792Z",
-      "isCritical": false,
-      "description": "Todos subconjuntos realizados",
-      "recordId": "1789664901792-0"
+      "docId": "7",
+      "valveNumber": 7,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
     },
     {
-      "turno": "Manhã",
-      "timestamp": "2026-03-25T16:52:03.592Z",
-      "type": "preventiva",
-      "updatedAt": "2026-08-22T01:41:04.078736+00:00",
-      "status": "ok",
-      "description": "Realizado troca de todos subconjuntos ",
-      "createdAt": "2026-03-25T16:52:03.592Z",
-      "subset": "Geral",
-      "source": "legacy_migration",
-      "line": "513",
-      "executante": "Wallace",
-      "valve": "5",
-      "isCritical": false,
-      "id": "1774457523592-0",
-      "recordId": "legacy-29ad5c30974190154c5bbc6c"
+      "docId": "8",
+      "valveNumber": 8,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
     },
     {
-      "updatedAt": "2026-08-22T01:41:04.078724+00:00",
-      "description": "Feito todas as válvulas.  Colocar parafuso na v2",
-      "timestamp": "2026-01-30T00:28:24.329Z",
-      "line": "513",
-      "isCritical": false,
-      "valve": "5",
-      "executante": "Wallace ",
-      "status": "observacao",
-      "id": "1769732904329",
-      "subset": "Geral",
-      "source": "legacy_migration",
-      "turno": "Manhã",
-      "createdAt": "2026-01-30T00:28:24.329Z",
-      "type": "corretiva",
-      "recordId": "legacy-9c5b626232b5a519f0f55051"
+      "docId": "9",
+      "valveNumber": 9,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 4
     },
     {
-      "createdAt": "2026-09-17T17:26:01.062549+00:00",
-      "description": "[Preventiva completa da válvula] | Backfill administrativo do ciclo preventivo. Competência: janeiro/2026. Dia exato da execução não informado.",
-      "status": "ok",
-      "id": "notion-a94ac9d28fdf6fcb0fdf",
-      "isCritical": false,
-      "executante": "",
-      "line": "513",
-      "valve": "5",
-      "notionPageId": "373c5fcf-62b4-8198-8aca-c7d61c876fdf",
-      "timestamp": "2026-01-01T03:00:00+00:00",
-      "turno": "",
-      "source": "chatgpt_notion_dispatch",
-      "type": "preventiva",
-      "subset": "Geral",
-      "updatedAt": "2026-09-17T17:26:01.062549+00:00",
-      "recordId": "notion-a94ac9d28fdf6fcb0fdf"
+      "docId": "10",
+      "valveNumber": 10,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "11",
+      "valveNumber": 11,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 3
+    },
+    {
+      "docId": "12",
+      "valveNumber": 12,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "13",
+      "valveNumber": 13,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "14",
+      "valveNumber": 14,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "15",
+      "valveNumber": 15,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "16",
+      "valveNumber": 16,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "17",
+      "valveNumber": 17,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "18",
+      "valveNumber": 18,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "19",
+      "valveNumber": 19,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "20",
+      "valveNumber": 20,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "21",
+      "valveNumber": 21,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "22",
+      "valveNumber": 22,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "23",
+      "valveNumber": 23,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "24",
+      "valveNumber": 24,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "25",
+      "valveNumber": 25,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "26",
+      "valveNumber": 26,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 3
+    },
+    {
+      "docId": "27",
+      "valveNumber": 27,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 3
+    },
+    {
+      "docId": "28",
+      "valveNumber": 28,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "29",
+      "valveNumber": 29,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "30",
+      "valveNumber": 30,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 3
+    },
+    {
+      "docId": "31",
+      "valveNumber": 31,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "32",
+      "valveNumber": 32,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "33",
+      "valveNumber": 33,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "34",
+      "valveNumber": 34,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "35",
+      "valveNumber": 35,
+      "sonda_status": "jumpeada",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "36",
+      "valveNumber": 36,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "37",
+      "valveNumber": 37,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "38",
+      "valveNumber": 38,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "39",
+      "valveNumber": 39,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "40",
+      "valveNumber": 40,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "41",
+      "valveNumber": 41,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "42",
+      "valveNumber": 42,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "43",
+      "valveNumber": 43,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "44",
+      "valveNumber": 44,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "45",
+      "valveNumber": 45,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "46",
+      "valveNumber": 46,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "47",
+      "valveNumber": 47,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "48",
+      "valveNumber": 48,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "49",
+      "valveNumber": 49,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "50",
+      "valveNumber": 50,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "51",
+      "valveNumber": 51,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "52",
+      "valveNumber": 52,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "53",
+      "valveNumber": 53,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "54",
+      "valveNumber": 54,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "55",
+      "valveNumber": 55,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "56",
+      "valveNumber": 56,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "57",
+      "valveNumber": 57,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "58",
+      "valveNumber": 58,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "59",
+      "valveNumber": 59,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "60",
+      "valveNumber": 60,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "61",
+      "valveNumber": 61,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "62",
+      "valveNumber": 62,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "63",
+      "valveNumber": 63,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "64",
+      "valveNumber": 64,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "65",
+      "valveNumber": 65,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "66",
+      "valveNumber": 66,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "67",
+      "valveNumber": 67,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "71",
+      "valveNumber": 71,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "72",
+      "valveNumber": 72,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "73",
+      "valveNumber": 73,
+      "sonda_status": "jumpeada",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "74",
+      "valveNumber": 74,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "75",
+      "valveNumber": 75,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "76",
+      "valveNumber": 76,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 3
+    },
+    {
+      "docId": "78",
+      "valveNumber": 78,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "79",
+      "valveNumber": 79,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "80",
+      "valveNumber": 80,
+      "sonda_status": "jumpeada",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "81",
+      "valveNumber": 81,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "84",
+      "valveNumber": 84,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "85",
+      "valveNumber": 85,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "90",
+      "valveNumber": 90,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "91",
+      "valveNumber": 91,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "95",
+      "valveNumber": 95,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "98",
+      "valveNumber": 98,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 7
+    },
+    {
+      "docId": "103",
+      "valveNumber": 103,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 4
+    },
+    {
+      "docId": "104",
+      "valveNumber": 104,
+      "sonda_status": "jumpeada",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "106",
+      "valveNumber": 106,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "107",
+      "valveNumber": 107,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "109",
+      "valveNumber": 109,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "110",
+      "valveNumber": 110,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "111",
+      "valveNumber": 111,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "113",
+      "valveNumber": 113,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "114",
+      "valveNumber": 114,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "117",
+      "valveNumber": 117,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "123",
+      "valveNumber": 123,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "129",
+      "valveNumber": 129,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "130",
+      "valveNumber": 130,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "132",
+      "valveNumber": 132,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "136",
+      "valveNumber": 136,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "137",
+      "valveNumber": 137,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "138",
+      "valveNumber": 138,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "139",
+      "valveNumber": 139,
+      "sonda_status": "jumpeada",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "140",
+      "valveNumber": 140,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 4
+    },
+    {
+      "docId": "141",
+      "valveNumber": 141,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "142",
+      "valveNumber": 142,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "150",
+      "valveNumber": 150,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "153",
+      "valveNumber": 153,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "155",
+      "valveNumber": 155,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "157",
+      "valveNumber": 157,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
+    },
+    {
+      "docId": "158",
+      "valveNumber": 158,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "163",
+      "valveNumber": 163,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "166",
+      "valveNumber": 166,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "167",
+      "valveNumber": 167,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "169",
+      "valveNumber": 169,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "170",
+      "valveNumber": 170,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 3
+    },
+    {
+      "docId": "171",
+      "valveNumber": 171,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 1
+    },
+    {
+      "docId": "172",
+      "valveNumber": 172,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "174",
+      "valveNumber": 174,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 0
+    },
+    {
+      "docId": "2067167",
+      "valveNumber": 2067167,
+      "sonda_status": "ok",
+      "legacyHistoryCount": 2
     }
   ],
-  "historyLegacy": [
+  "opportunities": [
     {
-      "subset": "Geral",
-      "type": "preventiva",
-      "id": "1774457523592-0",
-      "timestamp": "2026-03-25T16:52:03.592Z",
-      "status": "ok",
-      "turno": "Manhã",
-      "isCritical": false,
-      "description": "Realizado troca de todos subconjuntos ",
-      "executante": "Wallace"
-    },
-    {
-      "description": "Feito todas as válvulas.  Colocar parafuso na v2",
-      "timestamp": "2026-01-30T00:28:24.329Z",
-      "subset": "Geral",
-      "id": "1769732904329",
-      "isCritical": false,
-      "status": "observacao",
-      "turno": "Manhã",
-      "executante": "Wallace ",
-      "type": "corretiva"
+      "requestId": "opp-l513-v110-v4-20261217-1856",
+      "notionPageId": "439c5fcf-62b4-81ce-bcee-e5e8da4c6def",
+      "nome": "Emerson Sup OW Ambev",
+      "subset": "V4",
+      "linha": "513",
+      "categoria": "PCM",
+      "status": "aberta",
+      "turno": "A definir",
+      "source": "chatgpt_pcm_dispatch",
+      "createdAt": "2026-12-17T22:24:27.329583+00:00",
+      "texto": "Concluir retirada/reparo do alojamento da V4 muito amassado. Relato associado: válvula espumando muito e mal cheia.",
+      "updatedAt": "2026-12-17T22:24:27.329630+00:00",
+      "valvula": 110,
+      "id": "opp-L513-V110-V4-20261217"
     }
   ],
-  "opportunities": [],
-  "note": "historyV2 é o histórico usado pela automação Notion→Firebase; historyLegacy é o array legado do documento pai usado por telas antigas do app.",
   "message": "Estado do app/Firebase relido em modo somente consulta."
 }
