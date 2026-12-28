@@ -1,21 +1,11 @@
 {
   "status": "verified",
-  "requestedAt": "2026-12-17T15:50:50.162-03:00",
-  "verifiedAt": "2026-12-17T18:51:14.352178+00:00",
+  "requestedAt": "2026-12-28T09:47:51.816-03:00",
+  "verifiedAt": "2026-12-28T12:48:07.915605+00:00",
   "items": [
     {
       "line": "513",
-      "valve": "5",
-      "sonda_status": "jumpeada"
-    },
-    {
-      "line": "513",
-      "valve": "80",
-      "sonda_status": "jumpeada"
-    },
-    {
-      "line": "513",
-      "valve": "104",
+      "valve": "114",
       "sonda_status": "jumpeada"
     }
   ],
