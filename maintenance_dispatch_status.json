@@ -1,15 +1,20 @@
 {
   "status": "verified",
   "schema": "history_v2",
-  "pageId": "442c5fcf-62b4-811e-a004-e1b1810ff36e",
-  "requestedAt": "2026-12-26T03:03:10.728Z",
-  "verifiedAt": "2026-12-26T03:03:29.018520+00:00",
-  "line": "514",
-  "valve": "GERAL",
+  "pageId": "445c5fcf-62b4-81e6-b218-f6704bf7ca85",
+  "requestedAt": "2026-12-29T18:42:33.784Z",
+  "verifiedAt": "2026-12-29T18:42:58.126605+00:00",
+  "line": "512",
+  "valve": "132",
   "records": [
     {
-      "subset": "Geral",
-      "type": "inspecao",
+      "subset": "V8",
+      "type": "corretiva",
+      "count": 1
+    },
+    {
+      "subset": "Membrana",
+      "type": "corretiva",
       "count": 1
     }
   ],
